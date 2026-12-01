@@ -4,6 +4,7 @@ import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import TelephoneTracker from '@/components/layout/TelephoneTracker'
+import WholeHomeOfferPrompt from '@/components/layout/WholeHomeOfferPrompt'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin', 'cyrillic'],
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content">{children}</main>
         <Footer />
         <TelephoneTracker />
+        <WholeHomeOfferPrompt />
       </body>
     </html>
   )

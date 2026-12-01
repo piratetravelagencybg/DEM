@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Hero from '@/components/home/Hero'
 import ServicesGrid from '@/components/home/ServicesGrid'
 import AboutSection from '@/components/home/AboutSection'
@@ -15,6 +15,7 @@ import SiteSchema from '@/components/seo/SiteSchema'
 import ServiceLinks from '@/components/ui/ServiceLinks'
 import QuickFactsSection from '@/components/ui/QuickFacts'
 import CityLinks from '@/components/ui/CityLinks'
+import WholeHomeOfferSection from '@/components/ui/WholeHomeOfferSection'
 import { getAllMbxProducts } from '@/lib/mbx'
 import { createPageMetadata } from '@/lib/seo'
 
@@ -34,17 +35,18 @@ export default function HomePage() {
       <LocalBusinessSchema />
       <Hero />
       <ServicesGrid />
-      <Kalkulator3D />
+      <ProjectsGallery />
       <GoogleReviews />
+      <AboutSection />
+      <Kalkulator3D />
+      <WholeHomeOfferSection />
       <ProcessSteps />
       <Visualization3D />
-      <ProjectsGallery />
-      <AboutSection />
-      <CatalogPreview products={catalogPreview} />
       <QuickFactsSection />
       <ServiceLinks title="Услуги по поръчка" background="var(--color-warm-white)" />
       <CityLinks title="Мебели по поръчка в градовете, които обслужваме" background="var(--color-cream)" />
       <GoogleBusinessProfile />
+      <CatalogPreview products={catalogPreview} />
       <CTABar />
     </>
   )

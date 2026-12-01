@@ -65,25 +65,6 @@
     "status": "realized"
   },
   {
-    "id": "18",
-    "slug": "spalnya-vgradena-mebelirovka",
-    "title": "Спалня с вградена мебелировка",
-    "category": "spalni",
-    "city": "София",
-    "description": "Шкафовете обрамчват леглото и събират цялото съхранение на една стена. Тапицираната табла, нощните шкафчета с чекмеджета и осветените дървесни ниши оставят най-нужното подръка, а LED светлината под леглото дава мек нощен акцент. Последният кадър е от нашия цех, преди монтажа. Изработваме по поръчка в собствения ни цех в Благоевград от качествени материали — фронтове от боядисан МДФ и механизми Blum с плавно затваряне.",
-    "materials": "Боядисан МДФ, дървесен декор, тапицирана табла, LED осветление, механизми Blum",
-    "duration": "",
-    "images": [
-      "/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-1.jpg",
-      "/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-2.jpg",
-      "/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-3.jpg",
-      "/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-4.jpg"
-    ],
-    "imageType": "photo",
-    "featured": false,
-    "status": "realized"
-  },
-  {
     "id": "19",
     "slug": "svetla-kuhnya-poluostrov",
     "title": "Светла кухня с полуостров",
@@ -462,22 +443,6 @@
       "/portfolio/kuhnya-domexpert-v17/3d-vizualizatsiya-kuhnya-s-ostrov-blagoevgrad-ot-vratata-4.webp",
       "/portfolio/kuhnya-domexpert-v17/3d-vizualizatsiya-kuhnya-s-ostrov-blagoevgrad-kafe-statsiya-5.webp",
       "/portfolio/kuhnya-domexpert-v17/3d-vizualizatsiya-kuhnya-s-ostrov-blagoevgrad-izvit-shkaf-6.webp"
-    ],
-    "imageType": "visualization",
-    "featured": false,
-    "status": "3d"
-  },
-  {
-    "id": "10",
-    "slug": "3d-proekt-tyasna-kuhnya-blagoevgrad",
-    "title": "Тясна кухня с колона за уреди",
-    "category": "kuhni",
-    "city": "Благоевград",
-    "description": "3D проект на кухня за тясно помещение: бели долни и горни шкафове, колона с вградени фурна и микровълнова и светъл декор за плота и гърба.",
-    "materials": "Бели фронтове, декор светло дърво",
-    "duration": "",
-    "images": [
-      "/portfolio/3d-proekt-tyasna-kuhnya-blagoevgrad/3d-vizualizatsiya-tyasna-kuhnya-blagoevgrad-kolona-s-furna-1.webp"
     ],
     "imageType": "visualization",
     "featured": false,

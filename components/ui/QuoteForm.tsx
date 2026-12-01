@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Send, CheckCircle, AlertCircle, Image as ImageIcon, X } from 'lucide-react'
+import { WHOLE_HOME_OFFER } from '@/lib/whole-home'
 
 const schema = z.object({
   name: z.string().min(2, 'Въведете вашето име'),
@@ -171,6 +172,7 @@ export default function QuoteForm({
         (window as any).dataLayer.push({
           event: 'generate_lead',
           form_location: window.location.pathname,
+          inquiry_service: data.service,
         })
       }
     } catch (error) {
@@ -280,7 +282,7 @@ export default function QuoteForm({
           className="w-full px-4 py-3 border border-light-tan rounded-btn bg-white text-charcoal focus:outline-none focus:border-walnut transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <option value="">Изберете услуга</option>
-          {['Кухня по поръчка', 'Гардероб по поръчка', 'Спалня по поръчка', 'Дневна по поръчка', 'Офис мебели', 'Монтаж', 'Друго'].map(s => (
+            {['Кухня по поръчка', 'Гардероб по поръчка', 'Спалня по поръчка', 'Дневна по поръчка', WHOLE_HOME_OFFER.service, 'Интериорен дизайн', 'Офис мебели', 'Монтаж', 'Друго'].map(s => (
             <option key={s} value={s}>{s}</option>
           ))}
         </select>

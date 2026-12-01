@@ -1,0 +1,76 @@
+.prompt {
+  position: fixed;
+  z-index: 40;
+  right: .75rem;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  width: min(23rem, calc(100% - 1.5rem));
+  padding: clamp(1.05rem, 3.5vw, 1.45rem);
+  overflow: hidden;
+  border: 1px solid #9a7958;
+  border-radius: 1.15rem;
+  background-color: #2b2017;
+  background-image:
+    linear-gradient(90deg, rgb(41 29 20 / .99) 12%, rgb(41 29 20 / .93) 61%, rgb(41 29 20 / .58)),
+    url('/images/responsive/visualizations/02-home-hero-open-plan-kitchen-02-640w.webp');
+  background-size: cover;
+  background-position: 76% center;
+  color: #fffaf0;
+  box-shadow: 0 .85rem 2.45rem rgb(40 25 14 / .27);
+}
+
+.close {
+  position: absolute;
+  top: .35rem;
+  right: .35rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fffaf0;
+}
+
+.close:hover { background: rgb(255 250 240 / .15); }
+.close:focus-visible, .action:focus-visible { outline: 2px solid #f1d4ae; outline-offset: 3px; }
+.new { margin-bottom: .42rem; color: #edcc9e; font-size: .73rem; font-weight: 750; letter-spacing: .12em; }
+
+.title {
+  color: #fffaf0;
+  font-size: clamp(1.88rem, 6vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.title strong { color: #f0d1a6; font-size: 1.26em; font-weight: inherit; }
+.lead { max-width: 24ch; margin-top: .62rem; font-size: .94rem; font-weight: 650; line-height: 1.35; }
+.rule { margin-top: .36rem; color: #f1deca; font-size: .8rem; line-height: 1.45; }
+
+.action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.5rem;
+  margin-top: .9rem;
+  padding: .52rem 1rem;
+  border-radius: 999px;
+  background: #e6ceb1;
+  color: #342419;
+  font-size: .89rem;
+  font-weight: 750;
+}
+
+.action:hover { background: #f3e1cb; }
+
+@media (min-width: 768px) {
+  .prompt { right: 1.5rem; bottom: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prompt { animation: offer-prompt-enter .26s ease-out both; }
+}
+
+@keyframes offer-prompt-enter {
+  from { opacity: .76; transform: translateY(.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}

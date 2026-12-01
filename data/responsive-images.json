@@ -1,4 +1,11 @@
 {
+  "/images/visualizations/vr-interior-2027.webp": {
+    "width": 1280,
+    "variants": {
+      "640": "/images/responsive/visualizations/vr-interior-2027-640w.webp",
+      "1024": "/images/responsive/visualizations/vr-interior-2027-1024w.webp"
+    }
+  },
   "/images/logo-icon.png": {
     "width": 1024,
     "variants": {
@@ -396,13 +403,6 @@
     "variants": {
       "640": "/images/responsive/portfolio/3d-proekt-salon-za-krasota/3d-vizualizatsiya-salon-za-krasota-zona-za-chakane-7-640w.webp",
       "1024": "/images/responsive/portfolio/3d-proekt-salon-za-krasota/3d-vizualizatsiya-salon-za-krasota-zona-za-chakane-7-1024w.webp"
-    }
-  },
-  "/portfolio/3d-proekt-tyasna-kuhnya-blagoevgrad/3d-vizualizatsiya-tyasna-kuhnya-blagoevgrad-kolona-s-furna-1.webp": {
-    "width": 1200,
-    "variants": {
-      "640": "/images/responsive/portfolio/3d-proekt-tyasna-kuhnya-blagoevgrad/3d-vizualizatsiya-tyasna-kuhnya-blagoevgrad-kolona-s-furna-1-640w.webp",
-      "1024": "/images/responsive/portfolio/3d-proekt-tyasna-kuhnya-blagoevgrad/3d-vizualizatsiya-tyasna-kuhnya-blagoevgrad-kolona-s-furna-1-1024w.webp"
     }
   },
   "/portfolio/aglova-kuhnya-byalo-bezhovo/aglova-kuhnya-byalo-bezhovo-1.jpg": {
@@ -891,30 +891,6 @@
     "width": 704,
     "variants": {
       "640": "/images/responsive/portfolio/sinya-kuhnya-osveten-ostrov/sinya-kuhnya-osveten-ostrov-9-640w.webp"
-    }
-  },
-  "/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-1.jpg": {
-    "width": 941,
-    "variants": {
-      "640": "/images/responsive/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-1-640w.webp"
-    }
-  },
-  "/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-2.jpg": {
-    "width": 941,
-    "variants": {
-      "640": "/images/responsive/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-2-640w.webp"
-    }
-  },
-  "/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-3.jpg": {
-    "width": 941,
-    "variants": {
-      "640": "/images/responsive/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-3-640w.webp"
-    }
-  },
-  "/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-4.jpg": {
-    "width": 941,
-    "variants": {
-      "640": "/images/responsive/portfolio/spalnya-vgradena-mebelirovka/spalnya-vgradena-mebelirovka-4-640w.webp"
     }
   },
   "/portfolio/svetla-kuhnya-poluostrov/svetla-kuhnya-poluostrov-5.jpg": {

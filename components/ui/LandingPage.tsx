@@ -28,9 +28,11 @@ export default function LandingPage({
   title,
   intro,
   facts,
+  hero,
   ctaLabel,
   formTitle,
   formText,
+  formService,
   schema,
   guide,
   projects,
@@ -48,9 +50,11 @@ export default function LandingPage({
   title: string
   intro: string
   facts: string[]
+  hero?: React.ReactNode
   ctaLabel: string
   formTitle: string
   formText: string
+  formService?: string
   schema: { name: string; serviceType: string; description: string; areaServed: string | string[] }
   guide: { eyebrow: string; title: string; intro: string; sections: GuideSection[]; steps: GuideStep[]; links: GuideLink[] }
   projects?: { title: string; intro: string; items: Project[] }
@@ -65,6 +69,19 @@ export default function LandingPage({
   const relatedLinks = related.links.filter((link) => encodeURI(link.href) !== path && link.href !== path)
   const trail = breadcrumbs.slice(0, -1)
   const current = breadcrumbs[breadcrumbs.length - 1]
+
+  const quoteForm = (
+    <div id="zapitvane" style={{ scrollMarginTop: '6rem' }}>
+      <div
+        className="bg-white rounded-2xl p-8"
+        style={{ border: '1px solid #EDE5DA', boxShadow: '0 4px 32px rgba(0,0,0,0.06)' }}
+      >
+        <h2 className="font-display font-semibold text-charcoal text-xl mb-2">{formTitle}</h2>
+        <p className="font-body text-warm-gray text-sm mb-6">{formText}</p>
+        <QuoteForm defaultService={formService} />
+      </div>
+    </div>
+  )
 
   return (
     <>
@@ -83,7 +100,7 @@ export default function LandingPage({
       ]} />
 
       {/* ── Hero ── */}
-      <section
+      {hero ?? <section
         className="relative overflow-hidden"
         style={{
           background: 'linear-gradient(145deg, #F5F0E8 0%, #EDE4D6 55%, #E6D8C3 100%)',
@@ -147,19 +164,10 @@ export default function LandingPage({
               </div>
             </div>
 
-            <div id="zapitvane" style={{ scrollMarginTop: '6rem' }}>
-              <div
-                className="bg-white rounded-2xl p-8"
-                style={{ border: '1px solid #EDE5DA', boxShadow: '0 4px 32px rgba(0,0,0,0.06)' }}
-              >
-                <h2 className="font-display font-semibold text-charcoal text-xl mb-2">{formTitle}</h2>
-                <p className="font-body text-warm-gray text-sm mb-6">{formText}</p>
-                <QuoteForm />
-              </div>
-            </div>
+            {quoteForm}
           </div>
         </div>
-      </section>
+      </section>}
 
       <ServiceGuide
         eyebrow={guide.eyebrow}
@@ -188,6 +196,14 @@ export default function LandingPage({
       )}
 
       <GoogleReviews />
+
+      {hero && (
+        <section className="section-py bg-warm-white" aria-label={formTitle}>
+          <div className="container-main max-w-3xl">
+            {quoteForm}
+          </div>
+        </section>
+      )}
 
       {/* ── FAQ ── */}
       <section className="section-py" style={{ backgroundColor: 'var(--color-cream)' }}>

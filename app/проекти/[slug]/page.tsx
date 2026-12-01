@@ -71,6 +71,8 @@ const PROJECT_SOCIAL_IMAGES: Record<string, string> = {
   saloni: '/portfolio/3d-proekt-salon-za-krasota/3d-vizualizatsiya-salon-za-krasota-obsht-izgled-1.webp',
 }
 
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   return caseStudyProjects.map((project) => ({ slug: project.slug }))
 }

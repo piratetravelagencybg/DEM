@@ -1,4 +1,4 @@
-﻿import Image from 'next/image'
+import Image from 'next/image'
 import Link from 'next/link'
 import { CheckCircle, ChevronDown } from 'lucide-react'
 import QuoteForm from '@/components/ui/QuoteForm'
@@ -33,6 +33,7 @@ interface ServicePageProps {
   h1?: string
   subtitle: string
   heroImage: string
+  hero?: ReactNode
   heroVideo?: HeroVideo
   gallery?: GalleryItem[]
   features: string[]
@@ -40,6 +41,7 @@ interface ServicePageProps {
   slug: string
   schemaDescription?: string
   cityLinksExtra?: { label: string; href: string }[]
+  quote?: { title: string; description: string }
   children?: ReactNode
 }
 
@@ -48,6 +50,7 @@ export default function ServicePageTemplate({
   h1,
   subtitle,
   heroImage,
+  hero,
   heroVideo,
   gallery = [],
   features,
@@ -55,6 +58,7 @@ export default function ServicePageTemplate({
   slug,
   schemaDescription,
   cityLinksExtra,
+  quote,
   children,
 }: ServicePageProps) {
   const pageUrl = 'https://domexpertmebel.com/услуги/' + slug + '/'
@@ -79,7 +83,7 @@ export default function ServicePageTemplate({
       ]} />
 
       {/* ── Hero ── */}
-      <section
+      {hero ?? <section
         className="relative overflow-hidden"
         style={{
           background: 'linear-gradient(145deg, #F5F0E8 0%, #EDE4D6 55%, #E6D8C3 100%)',
@@ -264,7 +268,7 @@ export default function ServicePageTemplate({
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── Photo gallery strip ── */}
       {gallery.length > 0 && (
@@ -367,15 +371,15 @@ export default function ServicePageTemplate({
       {/* ── Quote form ── */}
       <section
         id="zapitване"
-        className="section-py"
+        className="section-py scroll-mt-24"
         style={{ background: 'linear-gradient(145deg, #F5F0E8 0%, #EDE4D6 100%)' }}
       >
         <div className="container-main max-w-2xl">
           <div className="text-center mb-10">
-            <span className="eyebrow-pill">Оглед 50 €, приспадат се</span>
-            <h2 className="section-title">Заявете оглед и консултация</h2>
+            {!quote && <span className="eyebrow-pill">Оглед 50 €, приспадат се</span>}
+            <h2 className="section-title">{quote?.title ?? 'Заявете оглед и консултация'}</h2>
             <p className="font-body text-warm-gray mt-3">
-              Огледът е 50 €, приспадат се при поръчка. 3D проектът се заплаща, а сумата се приспада при поръчка на мебелите.
+              {quote?.description ?? 'Огледът е 50 €, приспадат се при поръчка. 3D проектът се заплаща, а сумата се приспада при поръчка на мебелите.'}
             </p>
           </div>
           <div

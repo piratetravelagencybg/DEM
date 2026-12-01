@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { CheckCircle } from 'lucide-react'
 import { SITE_CONFIG } from '@/lib/site-config'
+import styles from './InteriorDesign.module.css'
+
+export const interiorDesignPriceAnchor = 'tseni-interioren-dizain'
 
 const EXAMPLE_AREAS = [60, 90]
 
@@ -13,7 +16,7 @@ export default function InteriorDesignPricing({ title, city }: { title: string; 
   }))
 
   return (
-    <section className="section-py" style={{ backgroundColor: 'var(--color-warm-white)' }}>
+    <section id={interiorDesignPriceAnchor} className={`section-py ${styles.priceAnchor}`} style={{ backgroundColor: 'var(--color-warm-white)' }}>
       <div className="container-main max-w-3xl">
         <span className="eyebrow-pill">Цени</span>
         <h2 className="section-title text-left">{title}</h2>
