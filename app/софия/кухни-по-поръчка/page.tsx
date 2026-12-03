@@ -1,19 +1,20 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle, ChevronDown, Clock3, MapPin, Phone } from 'lucide-react'
+import { CheckCircle, ChevronDown, Phone } from 'lucide-react'
 import QuoteForm from '@/components/ui/QuoteForm'
 import ServiceGuide from '@/components/ui/ServiceGuide'
+import ProjectCards from '@/components/ui/ProjectCards'
 import GoogleReviews from '@/components/home/GoogleReviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import ServiceSchema from '@/components/seo/ServiceSchema'
-import { projects } from '@/lib/projects'
+import { projectsByCity } from '@/lib/projects'
 import { completePageMetadata } from '@/lib/seo'
 
 const PAGE_URL = 'https://domexpertmebel.com/софия/кухни-по-поръчка/'
-const TITLE = 'Кухни по поръчка София – 3D проект и монтаж | Дом Експерт'
-const DESCRIPTION = 'Кухня по поръчка за София: оглед, 3D проект, изработка в собствен цех и монтаж. 3D проект от 100 € – приспада се при поръчка. 2 г. гаранция.'
+const TITLE = 'Кухни по поръчка в София | Цени и реални проекти'
+const DESCRIPTION = 'Вижте реализирани кухни в София и примерни цени с ДДС. Предлагаме 3D проект, собствена изработка и монтаж. Изпратете снимки и размери за ориентир.'
+const PRICE_GUIDE_PATH = '/блог/kolko-struva-kuhnya-po-poruchka-sofia-2026/'
 
 export const metadata: Metadata = completePageMetadata({
   title: { absolute: TITLE },
@@ -30,7 +31,24 @@ export const metadata: Metadata = completePageMetadata({
   },
 })
 
-const sofiaKitchen = projects.find((project) => project.slug === 'kuhnya-s-ostrov-sofia')!
+const featuredKitchenSlugs = new Set([
+  'sinya-kuhnya-osveten-ostrov',
+  'lineyna-kuhnya-byalo-darvesen-dekor',
+  'aglova-kuhnya-byalo-bezhovo',
+])
+const sofiaKitchens = projectsByCity('София').filter((project) =>
+  featuredKitchenSlugs.has(project.slug) && project.status === 'realized' && project.imageType === 'photo',
+)
+
+// Rates used in the published price guide linked above.
+const chipboardPerMeter = 700
+const mdfPerMeter = 1000
+const currency = '€'
+const budgetExamples = [
+  { title: 'Права кухня с фронтове от ПДЧ', meters: 2.4, rate: chipboardPerMeter },
+  { title: 'Г-образна кухня с фронтове от МДФ', meters: 4, rate: mdfPerMeter },
+]
+const formatNumber = new Intl.NumberFormat('bg-BG').format
 
 const faqItems = [
   {
@@ -47,7 +65,7 @@ const faqItems = [
   },
   {
     question: 'Колко струва кухня по поръчка в София?',
-    answer: 'Нямаме фиксирана цена „от“, защото тя зависи от размерите, материала на корпуса и фронтовете, плота, механизмите и вградените уреди. Конкретна оферта получавате след 3D проекта.',
+    answer: `За кухня с фронтове от ПДЧ публикуваният ни ориентир е ${formatNumber(chipboardPerMeter)} ${currency} на линеен метър с ДДС. Крайната цена зависи от размерите, модулите, плота и механизмите. В писмената оферта уточняваме условията за уредите, доставката и монтажа.`,
   },
   {
     question: 'Кой монтира кухнята в София?',
@@ -96,7 +114,7 @@ const sections = [
 
 const guideLinks = [
   {
-    href: '/блог/kolko-struva-kuhnya-po-poruchka-sofia-2026/',
+    href: PRICE_GUIDE_PATH,
     label: 'Колко струва кухня в София през 2026',
     description: 'Цени на л.м. с ДДС и примерни сметки.',
   },
@@ -129,6 +147,11 @@ const guideLinks = [
     href: '/услуги/кухни-по-поръчка/',
     label: 'Кухни по поръчка',
     description: 'Видове кухни, процес и срокове.',
+  },
+  {
+    href: '/софия/интериорен-дизайн/',
+    label: 'Интериорен дизайн в София',
+    description: 'Един проект за кухнята, дневната и останалите помещения.',
   },
   {
     href: '/софия/',
@@ -187,13 +210,25 @@ export default function SofiaKitchensPage() {
 
           <div className="grid lg:grid-cols-2 gap-12">
             <div className="space-y-6">
-              <span className="eyebrow-pill">Кухни · София</span>
               <h1 className="font-display font-bold text-charcoal leading-[1.05]" style={{ fontSize: 'var(--text-h1)' }}>
-                Кухни по поръчка в София – 3D проект, изработка и монтаж
+                Кухни по поръчка в София
               </h1>
               <p className="font-body text-warm-gray leading-relaxed" style={{ fontSize: '1.05rem' }}>
-                Проектираме, изработваме и монтираме кухни по поръчка за София: първо 3D проект по вашите размери, после изработка в собствения ни цех в Благоевград и монтаж от нашия екип. 3D проектът на кухня е от 100 €, огледът е 50 € — и двете се приспадат при поръчка, а срокът е 4–6 седмици след одобрение.
+                Проектираме в 3D, изработваме кухнята по вашите размери в собствения си цех и я монтираме на адрес в София.
               </p>
+
+              <div className="flex flex-wrap gap-3">
+                <a href="#zapitvane" className="btn-primary inline-flex items-center gap-2">
+                  Изпратете снимки и размери
+                </a>
+                <a href="tel:+359876081199" className="btn-outline inline-flex items-center gap-2" aria-label="Обадете се на 0876 081 199">
+                  <Phone size={16} aria-hidden="true" /> 0876 081 199
+                </a>
+              </div>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 font-body text-sm font-medium text-walnut-dark">
+                <a href="#primeri-za-ceni" className="underline underline-offset-2">Примерни цени</a>
+                <a href="#realizirani-kuhni" className="underline underline-offset-2">Реализирани кухни</a>
+              </div>
 
               <ul className="space-y-2">
                 {facts.map((fact) => (
@@ -212,14 +247,6 @@ export default function SofiaKitchensPage() {
                 ))}
               </ul>
 
-              <div className="flex flex-wrap gap-3">
-                <a href="tel:+359876081199" className="btn-primary inline-flex items-center gap-2">
-                  <Phone size={16} /> 0876 081 199
-                </a>
-                <a href="#zapitvane" className="btn-outline inline-flex items-center gap-2">
-                  Изпратете размерите на кухнята
-                </a>
-              </div>
             </div>
 
             <div id="zapitvane" style={{ scrollMarginTop: '6rem' }}>
@@ -229,11 +256,61 @@ export default function SofiaKitchensPage() {
               >
                 <h2 className="font-display font-semibold text-charcoal text-xl mb-2">Запитване за кухня</h2>
                 <p className="font-body text-warm-gray text-sm mb-6">
-                  Прикачете снимки и размери на кухнята — ще ви предложим 3D проект или оглед в София.
+                  Прикачете снимки или план и посочете приблизителните размери. Ще обсъдим ориентировъчен бюджет и следващата стъпка.
                 </p>
-                <QuoteForm />
+                <QuoteForm defaultService="Кухня по поръчка" />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="realizirani-kuhni" className="section-py scroll-mt-24 bg-cream">
+        <div className="container-main">
+          <div className="mb-8 max-w-3xl">
+            <h2 className="section-title text-left">Реализирани кухни в София</h2>
+            <p className="mt-4 font-body leading-relaxed text-warm-gray">
+              Разгледайте снимки след монтаж на кухня с остров, линейна кухня и ъглова кухня. Във всеки проект ще видите как сме използвали мястото за шкафове, уреди и работен плот.
+            </p>
+          </div>
+          <ProjectCards items={sofiaKitchens} />
+          <p className="mt-6 font-body text-sm text-warm-gray">
+            За сравнение вижте и{' '}
+            <Link href="/проекти/kuhnya-s-ostrov-sofia/" className="font-medium text-walnut-dark underline underline-offset-2">
+              3D визуализацията на кухня с остров в София
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section id="primeri-za-ceni" className="section-py scroll-mt-24 bg-warm-white">
+        <div className="container-main max-w-3xl">
+          <h2 className="section-title text-left">Колко струва кухня по поръчка в София</h2>
+          <div className="mt-4 space-y-5 font-body leading-relaxed text-warm-gray">
+            <p>
+              По публикувания ни ценови ориентир кухня с фронтове от ПДЧ е {formatNumber(chipboardPerMeter)} {currency}/л.м. с ДДС, а вариант с МДФ е {formatNumber(mdfPerMeter)} {currency}/л.м. с ДДС. Линейните метри се измерват по дължината на долния ред шкафове.
+            </p>
+            <ul className="grid gap-4 sm:grid-cols-2" aria-label="Примерни бюджети с ДДС">
+              {budgetExamples.map(({ title, meters, rate }) => (
+                <li key={title} className="rounded-2xl border border-sand bg-white p-5 text-charcoal">
+                  <p className="font-semibold">{title}</p>
+                  <p className="mt-2 text-sm text-warm-gray">{formatNumber(meters)} л.м. × {formatNumber(rate)} {currency}</p>
+                  <p className="mt-1 text-xl font-semibold">около {formatNumber(meters * rate)} {currency} с ДДС</p>
+                </li>
+              ))}
+            </ul>
+            <p>
+              Сметките са ориентировъчни. В писмената оферта описваме конкретните модули, плот и механизми и уточняваме какво е включено за уредите, доставката и монтажа.
+            </p>
+            <p>
+              Вижте{' '}
+              <Link href={PRICE_GUIDE_PATH} className="font-medium text-walnut-dark underline underline-offset-2">
+                подробните сметки за кухни в София
+              </Link>
+              .
+            </p>
+            <a href="#zapitvane" className="btn-primary inline-flex">Изпратете снимки и размери за ориентир</a>
           </div>
         </div>
       </section>
@@ -246,86 +323,6 @@ export default function SofiaKitchensPage() {
         steps={steps}
         links={guideLinks}
       />
-
-      {/* ── Case study ── */}
-      <section className="section-py" style={{ backgroundColor: 'var(--color-cream)' }}>
-        <div className="container-main">
-          <div
-            className="grid md:grid-cols-2 items-stretch overflow-hidden rounded-2xl bg-white"
-            style={{ border: '1px solid #E7DDCF' }}
-          >
-            <div className="relative min-h-[260px] md:min-h-[360px]">
-              <Image
-                src={sofiaKitchen.images[0]}
-                alt="Кухня с остров в София"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-            <div className="flex flex-col justify-center p-6 md:p-10">
-              <span className="eyebrow-pill self-start">Казус от София</span>
-              <h2 className="font-display font-bold text-charcoal mt-2" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.3rem)' }}>
-                Кухня с остров в София
-              </h2>
-              <p className="font-body text-warm-gray leading-relaxed mt-4">
-                {sofiaKitchen.description}
-              </p>
-              <p className="font-body text-warm-gray leading-relaxed mt-3">
-                При кухня с остров най-важното е разстоянието между острова и шкафовете, за да се отварят свободно вратите на уредите и да има място за двама души. Затова островът се планира още в 3D проекта, заедно с изводите за ток и осветлението над него.
-              </p>
-              <div className="flex flex-wrap gap-4 mt-5 font-body text-sm text-warm-gray">
-                <span className="inline-flex items-center gap-2">
-                  <MapPin size={15} className="text-walnut" aria-hidden="true" />
-                  {sofiaKitchen.city}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Clock3 size={15} className="text-walnut" aria-hidden="true" />
-                  {sofiaKitchen.duration}
-                </span>
-              </div>
-              <Link href={`/проекти/${sofiaKitchen.slug}/`} className="btn-outline inline-flex self-start items-center gap-2 mt-7">
-                Вижте проекта
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Pricing ── */}
-      <section className="section-py" style={{ backgroundColor: 'var(--color-warm-white)' }}>
-        <div className="container-main max-w-3xl">
-          <span className="eyebrow-pill">Цена</span>
-          <h2 className="section-title text-left">Колко струва кухня по поръчка в София</h2>
-          <div className="space-y-4 font-body text-warm-gray leading-relaxed mt-4" style={{ fontSize: '1rem' }}>
-            <p>
-              Не даваме обща цена „от“, защото две кухни с еднаква дължина могат да се различават многократно. Цената на кухнята зависи от:
-            </p>
-            <ul className="space-y-2">
-              {[
-                'размерите и броя на модулите — долни, горни шкафове и колони;',
-                'материала на корпуса и фронтовете;',
-                'вида на работния плот;',
-                'механизмите — панти, чекмеджета, подемни врати, ъглови решения;',
-                'вградените уреди, осветлението и сложността на монтажа.',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-charcoal" style={{ fontSize: '0.93rem' }}>
-                  <CheckCircle size={15} className="text-walnut flex-shrink-0 mt-1" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p>
-              Затова първата стъпка е 3D проектът: в него виждате кухнята и получавате оферта за конкретните решения, а сумата за проекта се приспада при поръчка. Цените ни са конкурентни, но не се състезаваме с най-ниската цена — държим на точна изработка и материали, подходящи за ежедневното натоварване в кухнята. Повече за факторите вижте в статията{' '}
-              <Link href="/блог/ot-kakvo-zavisi-tsenata-na-kuhnya-po-poruchka/" className="text-walnut font-medium underline underline-offset-2 hover:no-underline">
-                от какво зависи цената на кухня по поръчка
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
-      </section>
 
       <GoogleReviews />
 

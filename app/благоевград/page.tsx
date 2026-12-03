@@ -13,6 +13,7 @@ import ServiceSchema from '@/components/seo/ServiceSchema'
 import ProjectCards from '@/components/ui/ProjectCards'
 import { projectsByCity } from '@/lib/projects'
 import { completePageMetadata } from '@/lib/seo'
+import { WHOLE_HOME_OFFER } from '@/lib/whole-home'
 
 export const metadata: Metadata = completePageMetadata({
   title: { absolute: 'Мебели по поръчка Благоевград – кухни и спални | Дом Експерт' },
@@ -59,7 +60,7 @@ const features = [
 ]
 
 const quickLinks = [
-  { label: 'Кухни', href: '/услуги/кухни-по-поръчка/' },
+  { label: 'Кухни', href: '#kuhni-po-porachka' },
   { label: 'Гардероби', href: '/услуги/гардероби-по-поръчка/' },
   { label: 'Спални', href: '/услуги/спални-по-поръчка/' },
   { label: 'За нас', href: '/за-нас/' },
@@ -132,6 +133,11 @@ const guideLinks = [
     description: 'Цялостен дизайн на помещения с дизайн + производство на едно място.',
   },
   {
+    href: WHOLE_HOME_OFFER.href,
+    label: 'Цялостно обзавеждане на жилище',
+    description: 'Един интериорен проект и пакетна отстъпка за мебелите според площта.',
+  },
+  {
     href: '/блог/tseni-mebeli-po-poruchka-balgariya/',
     label: 'Как се определя цената',
     description: 'Практично обяснение на основните фактори в офертата.',
@@ -149,6 +155,10 @@ const guideLinks = [
 ]
 
 export default function BlagoevgradPage() {
+  const localProjects = projectsByCity('Благоевград')
+  const kitchenProjects = localProjects.filter((project) => project.category === 'kuhni')
+  const otherProjects = localProjects.filter((project) => project.category !== 'kuhni')
+
   return (
     <>
       <ServiceSchema
@@ -250,7 +260,7 @@ export default function BlagoevgradPage() {
               </div>
             </div>
 
-            <div>
+            <div id="zapitvane" className="scroll-mt-24">
               <div
                 className="bg-white rounded-2xl p-8"
                 style={{ border: '1px solid #EDE5DA', boxShadow: '0 4px 32px rgba(0,0,0,0.06)' }}
@@ -275,27 +285,23 @@ export default function BlagoevgradPage() {
         links={guideLinks}
       />
 
-      {/* ── Kitchens in Blagoevgrad ── */}
-      <section className="section-py" style={{ backgroundColor: 'var(--color-warm-white)' }}>
-        <div className="container-main max-w-3xl">
-          <span className="eyebrow-pill">Кухни</span>
-          <h2 className="font-display font-bold heading-gradient mb-5" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.2rem)' }}>
-            Кухни по поръчка в Благоевград
-          </h2>
-          <div className="space-y-4 font-body text-warm-gray leading-relaxed" style={{ fontSize: '1rem' }}>
+      <section id="kuhni-po-porachka" className="section-py scroll-mt-24 bg-warm-white">
+        <div className="container-main">
+          <div className="mb-8 max-w-3xl space-y-4 font-body leading-relaxed text-warm-gray">
+            <h2 className="section-title text-left">Кухни по поръчка в Благоевград</h2>
             <p>
-              Кухнята е проектът, при който точните размери и добре планираното разпределение имат най-голямо значение. Затова започваме с оглед на адрес в Благоевград — 50 €, които се приспадат от цената при поръчка.
+              При огледа проверяваме размерите, изводите и мястото за отваряне на шкафовете и уредите. Огледът е 50 €, а 3D проектът на кухня е от 100 €. И двете суми се приспадат при поръчка. Изработваме в собствения си цех в Благоевград и монтираме с нашия екип.
             </p>
             <p>
-              След огледа изготвяме 3D проект на кухнята (от 100 €, също се приспада при поръчка), за да видите разположението на шкафовете, уредите и плота преди изработка. След одобрение изработваме кухнята в собствения ни цех в Благоевград за 4–6 седмици, а монтажът се извършва от нашия екип.
+              Разгледайте 3D проекти за кухня със скосен ъгъл и кухня с остров в Благоевград. В тях се вижда как планираме вградените уреди, работния плот и мястото за съхранение преди изработка.
             </p>
-            <p>
-              Повече за видовете кухни, материалите и механизмите вижте на страницата за{' '}
-              <Link href="/услуги/кухни-по-поръчка/" className="text-walnut font-medium underline underline-offset-2 hover:no-underline">
-                кухни по поръчка в Благоевград
-              </Link>
-              .
-            </p>
+          </div>
+          <ProjectCards items={kitchenProjects} />
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <a href="#zapitvane" className="btn-primary inline-flex">Изпратете снимки и размери</a>
+            <Link href="/услуги/кухни-по-поръчка/" className="font-body font-medium text-walnut-dark underline underline-offset-2">
+              Материали и механизми за кухнята
+            </Link>
           </div>
         </div>
       </section>
@@ -310,7 +316,7 @@ export default function BlagoevgradPage() {
               Реализирани обекти и 3D проекти за клиенти в Благоевград.
             </p>
           </div>
-          <ProjectCards items={projectsByCity('Благоевград')} />
+          <ProjectCards items={otherProjects} />
         </div>
       </section>
 

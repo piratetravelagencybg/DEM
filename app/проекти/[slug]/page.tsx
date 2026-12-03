@@ -100,6 +100,7 @@ export default function ProjectPage({ params }: Props) {
   if (!project) notFound()
   const is3d = project.status === '3d'
   const isPhoto = project.imageType === 'photo'
+  const isSofiaKitchenCase = !is3d && isPhoto && project.category === 'kuhni' && project.city === 'София'
   const statusLabel = projectStatusLabel(project)
 
   const service = getService(project.category)
@@ -260,6 +261,15 @@ export default function ProjectPage({ params }: Props) {
                             ? `3D проект на ${project.title.toLocaleLowerCase('bg-BG')}${project.city ? ` за обект в ${project.city}` : ''}, подготвен преди изработка. Проектът е част от портфолиото ни за ${service.title.toLocaleLowerCase('bg-BG')}.`
                             : `Реализация на ${project.title.toLocaleLowerCase('bg-BG')}${project.city ? ` за обект в ${project.city}` : ''}. Проектът е част от портфолиото ни за ${service.title.toLocaleLowerCase('bg-BG')}.`}
                         </p>
+                        {isSofiaKitchenCase && (
+                          <p className="mt-3 font-body text-sm leading-relaxed text-warm-gray sm:text-base">
+                            Вижте цени и още реализации на{' '}
+                            <Link href="/софия/кухни-по-поръчка/" className="font-medium text-walnut-dark underline underline-offset-2">
+                              кухни по поръчка в София
+                            </Link>
+                            .
+                          </p>
+                        )}
                       </div>
                     </div>
                     <ProjectGalleryTrigger
