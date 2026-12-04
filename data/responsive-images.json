@@ -943,5 +943,47 @@
       "640": "/images/responsive/portfolio/tv-stena-osveteni-nishi/tv-stena-osveteni-nishi-5-640w.webp",
       "1024": "/images/responsive/portfolio/tv-stena-osveteni-nishi/tv-stena-osveteni-nishi-5-1024w.webp"
     }
+  },
+  "/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-chekmedzhe-ostrov-5.webp": {
+    "width": 1080,
+    "variants": {
+      "640": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-chekmedzhe-ostrov-5-640w.webp",
+      "1024": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-chekmedzhe-ostrov-5-1024w.webp"
+    }
+  },
+  "/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-kafe-nisha-detayl-4.webp": {
+    "width": 1440,
+    "variants": {
+      "640": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-kafe-nisha-detayl-4-640w.webp",
+      "1024": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-kafe-nisha-detayl-4-1024w.webp"
+    }
+  },
+  "/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-kafe-zona-dzhobni-vrati-3.webp": {
+    "width": 1080,
+    "variants": {
+      "640": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-kafe-zona-dzhobni-vrati-3-640w.webp",
+      "1024": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-kafe-zona-dzhobni-vrati-3-1024w.webp"
+    }
+  },
+  "/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-koloni-s-furni-2.webp": {
+    "width": 1080,
+    "variants": {
+      "640": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-koloni-s-furni-2-640w.webp",
+      "1024": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-koloni-s-furni-2-1024w.webp"
+    }
+  },
+  "/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-obsht-izgled-1.webp": {
+    "width": 1920,
+    "variants": {
+      "640": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-obsht-izgled-1-640w.webp",
+      "1024": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-obsht-izgled-1-1024w.webp"
+    }
+  },
+  "/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-prozorec-mivka-6.webp": {
+    "width": 1920,
+    "variants": {
+      "640": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-prozorec-mivka-6-640w.webp",
+      "1024": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-prozorec-mivka-6-1024w.webp"
+    }
   }
 }
