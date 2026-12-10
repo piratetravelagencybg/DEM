@@ -107,6 +107,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
+  if (decodedPathname === '/3d-конфигуратор' || decodedPathname === '/3d-конфигуратор/') {
+    return redirectToPublicPath(request, '/3d-калкулатор/')
+  }
+
   // Temporary (307, not cached) until the „Обзавеждане на обекти“ hub exists.
   if (decodedPathname === OBJECTS_HUB_PATH || decodedPathname === OBJECTS_HUB_PATH + '/') {
     return NextResponse.redirect(buildCanonicalPublicUrl(request.url, '/услуги/', { clearSearch: true }), 307)

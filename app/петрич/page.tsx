@@ -118,6 +118,7 @@ export default function PetrichPage() {
           { title: 'Монтаж', description: 'Нашият екип монтира в уговорения ден.' },
         ],
         links: [
+          { href: '/проекти/kuhnya-klasicheska-sandanski/', label: 'Класическа кухня в Сандански', description: 'Вижте материалите и срока на реализирана кухня в съседния град.' },
           { href: '/услуги/3d-визуализация/', label: '3D визуализация', description: 'Как изглежда дистанционният 3D проект.' },
           { href: '/блог/kakvo-vklyuchva-3d-proekt-na-kuhnya/', label: 'Какво включва 3D проектът', description: 'Какво ще видите преди изработка.' },
           { href: '/услуги/гардероби-по-поръчка/', label: 'Гардероби по поръчка', description: 'Вградени гардероби и гардеробни.' },
