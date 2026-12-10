@@ -80,6 +80,24 @@ function PostMedia({
   )
 }
 
+const blogCollectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': 'https://domexpertmebel.com/блог/#blog',
+  url: 'https://domexpertmebel.com/блог/',
+  name: 'Блог на Дом Експерт Мебел',
+  inLanguage: 'bg-BG',
+  publisher: { '@id': 'https://domexpertmebel.com/#organization' },
+  isPartOf: { '@id': 'https://domexpertmebel.com/#website' },
+  blogPost: blogPosts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    url: `https://domexpertmebel.com/блог/${post.slug}/`,
+    datePublished: post.date,
+    dateModified: post.dateModified || post.date,
+  })),
+}
+
 export default function BlogPage() {
   const [featured, ...rest] = blogPosts
 
@@ -87,6 +105,10 @@ export default function BlogPage() {
 
   return (
     <div className="bg-cream pt-24 section-py">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogCollectionSchema).replace(/</g, '\\u003c') }}
+      />
       <BreadcrumbSchema items={[
         { name: 'Начало', url: 'https://domexpertmebel.com/' },
         { name: 'Блог', url: 'https://domexpertmebel.com/блог/' },

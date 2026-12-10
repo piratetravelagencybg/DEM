@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { completePageMetadata } from '@/lib/seo'
+import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 
 // 3D калкулаторът е статично приложение (public/konfigurator), вградено под горната лента на сайта,
 // за да има страницата същото лого, меню и долна част като останалия сайт.
@@ -39,6 +40,10 @@ export default function Kalkulator3DPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <BreadcrumbSchema items={[
+        { name: 'Начало', url: 'https://domexpertmebel.com/' },
+        { name: '3D калкулатор', url: PAGE_URL },
+      ]} />
       <h1 className="sr-only">3D калкулатор за мебели по поръчка</h1>
       <p className="sr-only">{DESCRIPTION}</p>
       {/* Калкулаторът запълва екрана под лентата на сайта; страницата не се превърта (иначе на телефон

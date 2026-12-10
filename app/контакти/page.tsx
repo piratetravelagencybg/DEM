@@ -8,7 +8,7 @@ import { GOOGLE_BUSINESS_PROFILE_URL } from '@/lib/business'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Контакти | Дом Експерт Мебел',
+  title: 'Контакти и оглед в Благоевград | Дом Експерт Мебел',
   description: 'Свържете се с Дом Експерт Мебел за консултация и оферта за мебели по поръчка. Тел: 0876 081 199 | domexpertmebel@gmail.com | Благоевград',
   path: '/контакти/',
   imageAlt: 'Контакти на Дом Експерт Мебел',

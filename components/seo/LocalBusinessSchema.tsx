@@ -44,7 +44,7 @@ export default function LocalBusinessSchema() {
       { '@type': 'Country', name: SITE_CONFIG.address.countryName },
     ],
     image: `${SITE_CONFIG.siteUrl}/images/og/home.webp`,
-    logo: `${SITE_CONFIG.siteUrl}/images/logo-icon.webp`,
+    logo: `${SITE_CONFIG.siteUrl}/images/logo-icon.png`,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Мебели по поръчка',

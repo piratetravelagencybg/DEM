@@ -17,9 +17,35 @@ export const metadata: Metadata = createPageMetadata({
   imageAlt: 'Мебели по поръчка',
 })
 
+const servicesCollectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': 'https://domexpertmebel.com/услуги/#collection',
+  url: 'https://domexpertmebel.com/услуги/',
+  name: 'Услуги – мебели по поръчка',
+  description: 'Кухни, гардероби, спални, дневни и офис мебели по поръчка, 3D проект, интериорен дизайн и монтаж.',
+  isPartOf: { '@id': 'https://domexpertmebel.com/#website' },
+  about: { '@id': 'https://domexpertmebel.com/#business' },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Услуги на Дом Експерт Мебел',
+    numberOfItems: services.length,
+    itemListElement: services.map((service, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: service.title,
+      url: `https://domexpertmebel.com/услуги/${service.slug}/`,
+    })),
+  },
+}
+
 export default function ServicesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesCollectionSchema).replace(/</g, '\\u003c') }}
+      />
       <BreadcrumbSchema items={[
         { name: 'Начало', url: 'https://domexpertmebel.com/' },
         { name: 'Услуги', url: 'https://domexpertmebel.com/услуги/' },

@@ -182,7 +182,7 @@ function analyzePage(url, html) {
 
   const images = tags(html, 'img')
   const missingAlt = images.filter((tag) => attr(tag, 'alt') === null).length
-  const emptyAlt = images.filter((tag) => attr(tag, 'alt') === '').length
+  const emptyAlt = images.filter((tag) => attr(tag, 'alt') === '' && attr(tag, 'aria-hidden') !== 'true').length
   if (missingAlt) errors.push(`${missingAlt} <img> without alt`)
   if (emptyAlt) warnings.push(`${emptyAlt} <img> with empty alt`)
 
