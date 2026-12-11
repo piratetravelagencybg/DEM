@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import InteriorDesignHero from '@/components/ui/InteriorDesignHero'
 import InteriorDesignPricing from '@/components/ui/InteriorDesignPricing'
 import InteriorDesignStory from '@/components/ui/InteriorDesignStory'
@@ -59,6 +60,11 @@ export default function InteriorDesignPage() {
     >
       <InteriorDesignStory quoteHref={quoteHref} />
       <InteriorDesignPricing title="Цени за интериорен дизайн" />
+      <div className="container-main pb-8 text-center">
+        <Link href="/софия/интериорен-дизайн/" className="font-body font-medium text-walnut-dark underline underline-offset-4">
+          Интериорен дизайн в София и примери от завършени поръчки
+        </Link>
+      </div>
       <WholeHomeOfferSection quoteHref={quoteHref} />
       <Projects3DShowcase />
     </ServicePageTemplate>

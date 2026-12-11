@@ -258,7 +258,7 @@ export default function SofiaKitchensPage() {
                 <p className="font-body text-warm-gray text-sm mb-6">
                   Прикачете снимки или план и посочете приблизителните размери. Ще обсъдим ориентировъчен бюджет и следващата стъпка.
                 </p>
-                <QuoteForm defaultService="Кухня по поръчка" />
+                <QuoteForm defaultCity="София" defaultService="Кухня по поръчка" />
               </div>
             </div>
           </div>

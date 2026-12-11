@@ -5,7 +5,7 @@ import { completePageMetadata } from '@/lib/seo'
 // за да има страницата същото лого, меню и долна част като останалия сайт.
 const PAGE_URL = 'https://domexpertmebel.com/3d-калкулатор/'
 const TITLE = '3D калкулатор за мебели по поръчка | Дом Експерт Мебел'
-const DESCRIPTION = 'Изберете модел, размери и материали за кухня или други мебели по поръчка. Вижте 3D изглед, проверете цена с ДДС и изпратете запитване за оферта.'
+const DESCRIPTION = 'Направете 3D проект на кухня или друга мебел по поръчка. Изберете размери и материали, проверете ориентир с ДДС по желание и поискайте оферта.'
 
 export const metadata: Metadata = completePageMetadata({
   title: { absolute: TITLE },
@@ -26,6 +26,7 @@ const appSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: '3D калкулатор за мебели по поръчка',
+  description: DESCRIPTION,
   url: PAGE_URL,
   applicationCategory: 'DesignApplication',
   operatingSystem: 'Any',

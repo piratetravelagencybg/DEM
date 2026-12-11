@@ -7,7 +7,7 @@ import {FURN_DEFAULTS} from "./furniture.js";
 import {MODELS, firstModel} from "./models/index.js";
 import {makeKit} from "./sketchkit.js";
 
-// Ценовият ориентир е по избор в долната лента. Последната стъпка показва общата сума и ценовите нива.
+// Ориентирът се отваря по желание. В края могат да се сравнят и ценовите нива.
 const SHOW_PRICES = true;
 
 const $ = selector => document.querySelector(selector);
@@ -95,6 +95,7 @@ try {
 let showroom = null;
 let quoteMode = "project";
 let estimateRequested = false;
+let estimateSeen = false;
 
 // --- Състояние: зареждане, проверка, стил, гама и материал ---
 function load() {
@@ -421,11 +422,11 @@ const priceBlock = () => {
   const r = price(state);
   return `<h3>Ориентировъчна цена с ДДС</h3><div class="tiers">${Object.entries(tierNames).map(([id, [label, text]]) => `<button type="button" class="tier" data-key="tier" data-value="${id}" ${pressed(state.tier, id)}>
     <span><strong>${label}</strong><small>${text}</small></span><b>${money(price(state, id).total)}</b></button>`).join("")}</div>
-    <p class="hint">Избрано: ${money(r.total)} с ДДС. ${isKitchen() ? "Калкулаторът остойностява вграждането на избраните уреди. " : ""}Точната сума е в писмената оферта.</p>`;
+    <p class="hint">Ориентир за избрания вариант: ${money(r.total)} с ДДС. ${isKitchen() ? "Включено е вграждането на избраните уреди. Цената на самите уреди се уточнява отделно. " : ""}Уточняваме размера, доставката и монтажа в писмената оферта.</p>`;
 };
 const sendStep = ["Готово", () => `<h2>Вашият проект</h2><p class="hint">Проверете изборите и изпратете проекта. Ще Ви се обадим, за да уточним размерите и да Ви изпратим оферта.</p>
   <dl class="recap">${recap().map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-  ${SHOW_PRICES ? priceBlock() : ""}
+  ${SHOW_PRICES ? `<div id="estimate-details" hidden>${priceBlock()}</div>` : ""}
   <ul class="facts"><li>Безплатна 2D картина на мебелта по снимка на Вашето помещение.</li><li>Платеният 3D проект и огледът на адрес се приспадат от цената на поръчката.</li>
     <li>Монтажът в София най-често е включен.</li><li>Срок ${OFFER.term} · гаранция ${OFFER.warranty}.</li></ul>
   <p class="hint">Готово! Натиснете „Изпратете проекта“ долу – ще Ви се обадим.</p>
@@ -484,13 +485,14 @@ function render() {
 }
 
 function renderEstimate() {
-  const steps = isKitchen() ? kitchenSteps : furnSteps;
-  const isFinalStep = step === steps.length - 1;
-  const visible = SHOW_PRICES && (estimateRequested || isFinalStep);
+  const visible = SHOW_PRICES && estimateRequested;
   const toggle = $("#estimate-toggle");
-  toggle.hidden = !SHOW_PRICES || isFinalStep;
+  const details = $("#estimate-details");
+  if (details) details.hidden = !visible;
+  toggle.hidden = !SHOW_PRICES;
+  toggle.setAttribute("aria-controls", details ? "estimate estimate-details" : "estimate");
   toggle.setAttribute("aria-expanded", String(visible));
-  toggle.textContent = visible ? "Скрийте цена" : "Вижте цена";
+  toggle.textContent = visible ? "Скрийте ориентир" : "Вижте ориентир";
   $("#estimate").hidden = !visible;
   if (!visible) return;
   showPrice(price(state).total);
@@ -546,7 +548,10 @@ document.addEventListener("click", event => {
   if (el.id === "estimate-toggle") {
     estimateRequested = !estimateRequested;
     renderEstimate();
-    if (estimateRequested) track("konfigurator_estimate_view", {furniture_type:state.type});
+    if (estimateRequested && !estimateSeen) {
+      estimateSeen = true;
+      track("konfigurator_estimate_view", {furniture_type:state.type});
+    }
     return;
   }
   if (el.dataset.step !== undefined) { step = Number(el.dataset.step); render(); toPanelTop(); return; }
@@ -556,6 +561,7 @@ document.addEventListener("click", event => {
       step = 0;
       maxStep = 0;
       estimateRequested = false;
+      estimateSeen = false;
       state.applyTo = isKitchen() ? "all" : "lower";
       changed();
     }
@@ -708,7 +714,10 @@ $("#quote-form").addEventListener("submit", async event => {
   const picture = form.elements.picture.checked ? "Иска безплатна 2D картина по снимката.\n" : "";
   const head = quoteMode === "idea" ? "Запитване за оферта от калкулатора\n" : "";
   data.append("message", head + picture + (quoteMode === "project" ? summary() : "") + (notes ? `\n\n${quoteMode === "idea" ? "Идея" : "Бележки"}: ${notes}` : ""));
-  data.append("source_page", `3D калкулатор за мебели (${decodeURIComponent(location.pathname)})`);
+  const leadSource = `konfigurator-${quoteMode}`;
+  const sawEstimate = estimateSeen;
+  const estimateContext = SHOW_PRICES ? ` · отворен ценови ориентир: ${sawEstimate ? "да" : "не"}` : "";
+  data.append("source_page", `3D калкулатор за мебели (${decodeURIComponent(page().pathname)})${estimateContext}`);
   const submit = form.querySelector("[type=submit]");
   submit.disabled = true;
   status.textContent = "Изпращаме…";
@@ -729,7 +738,7 @@ $("#quote-form").addEventListener("submit", async event => {
     status.textContent = "Благодарим! Получихме запитването и ще Ви се обадим.";
     status.classList.add("ok");
     form.reset();
-    track("generate_lead", {lead_source:`konfigurator-${quoteMode}`});
+    track("generate_lead", {lead_source:leadSource, estimate_seen:sawEstimate});
   } catch (error) {
     status.textContent = `${error?.message ? `${error.message}. ` : ""}Запитването не се изпрати. Обадете се на ${OFFER.phone} или опитайте отново.`;
   } finally {

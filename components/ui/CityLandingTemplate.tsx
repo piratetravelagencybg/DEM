@@ -165,7 +165,7 @@ export default function CityLandingTemplate({
               >
                 <h2 className="font-display font-semibold text-charcoal text-xl mb-2">Запитване за оферта</h2>
                 <p className="font-body text-warm-gray text-sm mb-6">{formIntro}</p>
-                <QuoteForm />
+                <QuoteForm defaultCity={city} />
               </div>
             </div>
           </div>
@@ -183,6 +183,7 @@ export default function CityLandingTemplate({
           city={project.city}
           duration={project.duration}
           image={project.images[0]}
+          imageCaption={project.imageType === 'visualization' ? 'Илюстративна визуализация' : undefined}
           href={projectHref(project)}
         />
       )}
