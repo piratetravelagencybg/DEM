@@ -138,7 +138,10 @@ export default function KuhniPage() {
       features={service.features}
       faq={service.faq}
       slug={service.slug}
-      cityLinksExtra={[{ label: 'Кухни по поръчка в София', href: '/софия/кухни-по-поръчка/' }]}
+      cityLinksExtra={[
+        { label: 'Кухни по поръчка в София', href: '/софия/кухни-по-поръчка/' },
+        { label: 'Кухни по поръчка в Благоевград', href: '/благоевград/#kuhni-po-porachka' },
+      ]}
       schemaDescription="Проектиране с 3D проект, изработка в собствена работилница и монтаж на кухни по поръчка: прави, ъглови, П-образни и с остров."
     >
       <ServiceGuide
