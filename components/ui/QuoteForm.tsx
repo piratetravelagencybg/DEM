@@ -67,9 +67,11 @@ async function compressImage(file: File): Promise<File> {
 }
 
 export default function QuoteForm({
+  defaultCity = '',
   defaultService = '',
   defaultMessage = '',
 }: {
+  defaultCity?: string
   defaultService?: string
   defaultMessage?: string
 }) {
@@ -80,7 +82,7 @@ export default function QuoteForm({
 
   const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { service: defaultService, message: defaultMessage, honeypot: '' },
+    defaultValues: { city: defaultCity, service: defaultService, message: defaultMessage, honeypot: '' },
   })
 
   const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -262,6 +264,7 @@ export default function QuoteForm({
           <label className="block text-sm font-medium text-charcoal mb-1.5">Град *</label>
           <select
             {...register('city')}
+            defaultValue={defaultCity}
             disabled={status === 'loading'}
             className="w-full px-4 py-3 border border-light-tan rounded-btn bg-white text-charcoal focus:outline-none focus:border-walnut transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >

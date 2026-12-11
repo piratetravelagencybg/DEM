@@ -4,14 +4,6 @@ const nextConfig = {
   // Middleware combines host, legacy-path and slash normalization into one
   // permanent redirect. Disable Next's automatic slash hop to avoid chains.
   skipTrailingSlashRedirect: true,
-  // /3d-калкулатор/ е страница (app/3d-калкулатор), която вгражда public/konfigurator; старият адрес пренасочва.
-  async redirects() {
-    const old = ['3d-конфигуратор', encodeURIComponent('3d-конфигуратор')]
-    return old.flatMap((slug) => [
-      { source: `/${slug}/`, destination: '/3d-калкулатор/', permanent: true },
-      { source: `/${slug}`, destination: '/3d-калкулатор/', permanent: true },
-    ])
-  },
   async headers() {
     return [{
       source: '/konfigurator/assets/:path*',

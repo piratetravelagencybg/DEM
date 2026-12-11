@@ -96,8 +96,19 @@
       <div class="panel-body" id="panel"></div>
       <div class="panel-foot" id="panel-foot">
         <button type="button" class="back" id="step-back"><span aria-hidden="true">←</span> Назад</button>
-        <div class="foot-price"><span>Ориентировъчно с ДДС</span><strong id="price">—</strong><small id="tier-label"></small></div>
+        <div class="foot-price">
+          <button type="button" class="link estimate-toggle" id="estimate-toggle" aria-controls="estimate" aria-expanded="false" hidden>Вижте ориентир</button>
+          <div class="foot-estimate" id="estimate" hidden>
+            <span>Ориентир с ДДС</span>
+            <strong id="price"></strong>
+            <small id="tier-label"></small>
+          </div>
+        </div>
         <button type="button" class="primary" id="step-next">Напред <span aria-hidden="true">→</span></button>
+        <div class="quick-contact">
+          <button type="button" class="link" data-action="idea">Запитване за оферта</button>
+          <a href="tel:+359876081199" aria-label="Обадете се на 0876 081 199">0876 081 199</a>
+        </div>
       </div>
     </aside>
   </main>

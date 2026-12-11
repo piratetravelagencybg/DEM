@@ -79,7 +79,7 @@ const videoObjectSchema = {
   description: 'Разходка в първото 3D предложение за кухнята, изцяло в кашмир – LED осветление, вградени уреди, чекмеджета, кафе станция и остров.',
   thumbnailUrl: 'https://domexpertmebel.com/video/kitchen-tour-16x9-poster.webp',
   contentUrl: 'https://domexpertmebel.com/video/kitchen-tour-16x9-compressed.mp4',
-  uploadDate: '2026-10-02',
+  uploadDate: '2026-10-02T00:00:00Z',
   duration: 'PT30S',
 }
 

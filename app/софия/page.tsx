@@ -304,7 +304,7 @@ export default function SofiaPage() {
                 <p className="font-body text-warm-gray text-sm mb-6">
                   Прикачете снимки и размери — ще ви върнем отговор с предложение за 3D проект или оглед в София.
                 </p>
-                <QuoteForm />
+                <QuoteForm defaultCity="София" />
               </div>
             </div>
           </div>

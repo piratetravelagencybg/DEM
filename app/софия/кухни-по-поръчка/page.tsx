@@ -31,14 +31,17 @@ export const metadata: Metadata = completePageMetadata({
   },
 })
 
-const featuredKitchenSlugs = new Set([
-  'sinya-kuhnya-osveten-ostrov',
-  'lineyna-kuhnya-byalo-darvesen-dekor',
-  'aglova-kuhnya-byalo-bezhovo',
-])
-const sofiaKitchens = projectsByCity('София').filter((project) =>
-  featuredKitchenSlugs.has(project.slug) && project.status === 'realized' && project.imageType === 'photo',
-)
+const featuredKitchenNotes: Partial<Record<string, string>> = {
+  'sinya-kuhnya-osveten-ostrov': 'Остров с осветени ниши и LED лента над работния плот.',
+  'lineyna-kuhnya-byalo-darvesen-dekor': 'Шкафове до тавана, повдигащи се врати и тясна изтегляща се количка.',
+  'aglova-kuhnya-byalo-bezhovo': 'Ъглова подредба със сушилник над мивката и чекмеджета.',
+}
+const sofiaKitchens = projectsByCity('София').flatMap((project) => {
+  const description = featuredKitchenNotes[project.slug]
+  return description && project.status === 'realized' && project.imageType === 'photo'
+    ? [{ ...project, description }]
+    : []
+})
 
 // Rates used in the published price guide linked above.
 const chipboardPerMeter = 700
@@ -72,6 +75,10 @@ const faqItems = [
     answer: 'Доставката и монтажът се извършват от нашия екип — същият, който проектира и изработва кухнята. Условията се уговарят за всеки проект и влизат в офертата.',
   },
   {
+    question: 'Кога да започнем проекта, ако апартаментът е в ремонт?',
+    answer: 'Изпратете ни плана, преди да са готови изводите за вода, ток и аспирация. Така можем да съгласуваме позициите им с мивката, котлоните и уредите. Преди изработка потвърждаваме точните размери на място, а монтажа уговаряме според готовността на помещението.',
+  },
+  {
     question: 'Каква е гаранцията на кухнята?',
     answer: 'Изработените от нас кухни са с 2 години гаранция.',
   },
@@ -87,10 +94,10 @@ const steps = [
 
 const sections = [
   {
-    title: 'Разпределение: права, ъглова, П-образна или с остров',
+    title: 'Разпределение според помещението',
     paragraphs: [
-      'Формата на кухнята следва помещението, а не обратното. В по-малките апартаменти в София най-често работи права или ъглова кухня, а в отворените дневни с кухненски бокс островът дава допълнителна работна площ и място за сядане.',
-      'В 3D проекта подреждаме зоните за съхранение, подготовка, готвене и миене така, че движението между хладилника, мивката и котлона да е кратко, а вратите и чекмеджетата да се отварят свободно.',
+      'При права кухня планираме съхранението по височина. При ъглова проверяваме как се отварят съседните шкафове и съдомиялната. При остров и П-образна кухня гледаме да остане място за минаване и за отваряне на чекмеджетата.',
+      'В 3D проекта отбелязваме прозорците, радиаторите и изводите. Така още по плана виждаме дали например отвореният прозорец пресича смесителя или вратата на уред заема прохода.',
     ],
     bullets: [
       'Позиции на уредите, мивката и аспирацията',
@@ -258,7 +265,7 @@ export default function SofiaKitchensPage() {
                 <p className="font-body text-warm-gray text-sm mb-6">
                   Прикачете снимки или план и посочете приблизителните размери. Ще обсъдим ориентировъчен бюджет и следващата стъпка.
                 </p>
-                <QuoteForm defaultService="Кухня по поръчка" />
+                <QuoteForm defaultCity="София" defaultService="Кухня по поръчка" />
               </div>
             </div>
           </div>
@@ -270,7 +277,7 @@ export default function SofiaKitchensPage() {
           <div className="mb-8 max-w-3xl">
             <h2 className="section-title text-left">Реализирани кухни в София</h2>
             <p className="mt-4 font-body leading-relaxed text-warm-gray">
-              Разгледайте снимки след монтаж на кухня с остров, линейна кухня и ъглова кухня. Във всеки проект ще видите как сме използвали мястото за шкафове, уреди и работен плот.
+              Сравнете три кухни, които сме монтирали в София. Снимките показват как сме подредили шкафовете, уредите и работния плот при различни разпределения.
             </p>
           </div>
           <ProjectCards items={sofiaKitchens} />

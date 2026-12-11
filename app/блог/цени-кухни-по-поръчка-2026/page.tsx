@@ -134,8 +134,8 @@ export default function KitchenPrices2026Page() {
                 от какво зависи цената на кухня по поръчка
               </Link>
               {' '}и{' '}
-              <Link href="/калкулатор-кухня/" className="text-walnut font-medium underline underline-offset-2 hover:no-underline">
-                калкулатора за кухня
+              <Link href="/3d-калкулатор/#t=kitchen" className="text-walnut font-medium underline underline-offset-2 hover:no-underline">
+                3D калкулатора за кухня
               </Link>
               .
             </p>

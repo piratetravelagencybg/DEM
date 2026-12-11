@@ -30,7 +30,7 @@ const videoObjectSchema = {
   description: 'Видео разходка в 3D проект на кухня с остров, подготвен преди изработка: LED осветление, вградени уреди, чекмеджета и кафе станция.',
   thumbnailUrl: 'https://domexpertmebel.com/video/kitchen-tour-16x9-poster.webp',
   contentUrl: 'https://domexpertmebel.com/video/kitchen-tour-16x9-compressed.mp4',
-  uploadDate: '2026-10-02',
+  uploadDate: '2026-10-02T00:00:00Z',
   duration: 'PT30S',
 }
 

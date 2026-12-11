@@ -15,17 +15,20 @@ import { projectsByCity } from '@/lib/projects'
 import { completePageMetadata } from '@/lib/seo'
 import { WHOLE_HOME_OFFER } from '@/lib/whole-home'
 
+const TITLE = 'Мебели по поръчка в Благоевград | Дом Експерт Мебел'
+const DESCRIPTION = 'Кухни, гардероби и спални по поръчка в Благоевград. Собствена работилница от 2012 г., оглед на адрес, 3D проект, доставка и монтаж от нашия екип.'
+
 export const metadata: Metadata = completePageMetadata({
-  title: { absolute: 'Мебели по поръчка Благоевград – кухни и спални | Дом Експерт' },
-  description: 'Семейна мебелна работилница в Благоевград от 2012 г. Кухни, гардероби и спални по поръчка с 3D проект. 5★ в Google, 2 г. гаранция. ☎ 0876 081 199',
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: 'https://domexpertmebel.com/благоевград/' },
   openGraph: {
     type: 'website',
     locale: 'bg_BG',
     siteName: 'Дом Експерт Мебел',
     url: 'https://domexpertmebel.com/благоевград/',
-    title: 'Мебели по поръчка Благоевград – кухни и спални | Дом Експерт',
-    description: 'Семейна мебелна работилница в Благоевград от 2012 г. Кухни, гардероби и спални по поръчка с 3D проект. 5★ в Google, 2 г. гаранция. ☎ 0876 081 199',
+    title: TITLE,
+    description: DESCRIPTION,
     images: [{ url: '/images/og/home.webp', width: 1200, height: 630, alt: 'Мебели по поръчка в Благоевград' }],
   },
 })
@@ -269,7 +272,7 @@ export default function BlagoevgradPage() {
                 <p className="font-body text-warm-gray text-sm mb-6">
                   Огледът — 50 €, приспадат се. 3D проектът се заплаща и се приспада при поръчка.
                 </p>
-                <QuoteForm />
+                <QuoteForm defaultCity="Благоевград" />
               </div>
             </div>
           </div>
@@ -290,10 +293,10 @@ export default function BlagoevgradPage() {
           <div className="mb-8 max-w-3xl space-y-4 font-body leading-relaxed text-warm-gray">
             <h2 className="section-title text-left">Кухни по поръчка в Благоевград</h2>
             <p>
-              При огледа проверяваме размерите, изводите и мястото за отваряне на шкафовете и уредите. Огледът е 50 €, а 3D проектът на кухня е от 100 €. И двете суми се приспадат при поръчка. Изработваме в собствения си цех в Благоевград и монтираме с нашия екип.
+              Посещаваме адреса в Благоевград, проверяваме размерите и изводите и планираме шкафовете около уредите. В офертата уточняваме от какви материали ще изработим кухнята, какви механизми и плот сме предвидили и какво включва монтажът.
             </p>
             <p>
-              Разгледайте 3D проекти за кухня със скосен ъгъл и кухня с остров в Благоевград. В тях се вижда как планираме вградените уреди, работния плот и мястото за съхранение преди изработка.
+              Вижте два 3D проекта за Благоевград. В единия скосеният ъгъл е съобразен с колоната за вградените уреди. В другия П-образната кухня има остров 2 × 1 м и отделна кафе колона. И двата проекта показват разпределението преди изработка.
             </p>
           </div>
           <ProjectCards items={kitchenProjects} />

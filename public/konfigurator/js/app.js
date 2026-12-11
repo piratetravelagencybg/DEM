@@ -2,12 +2,12 @@
 import {Showroom} from "./engine.js";
 import {texturesPending} from "./materials.js";
 import * as C from "./catalog.js";
-import {price, tierNames, hardwareNames, OFFER, FURN_NAMES} from "./pricing.js";
+import {price, kitchenRuns, tierNames, hardwareNames, OFFER, FURN_NAMES} from "./pricing.js";
 import {FURN_DEFAULTS} from "./furniture.js";
 import {MODELS, firstModel} from "./models/index.js";
 import {makeKit} from "./sketchkit.js";
 
-// Цени (решение на собственика 27.11): общата цена се вижда долу и в последната стъпка; до отделните избори – никога.
+// Ориентирът се отваря по желание. В края могат да се сравнят и ценовите нива.
 const SHOW_PRICES = true;
 
 const $ = selector => document.querySelector(selector);
@@ -15,6 +15,16 @@ const STORE = "dem-v2-kitchen-4";
 // Вграден в страницата на сайта (iframe): горната лента и логото са на сайта; адресът и връзките са на страницата.
 const EMBED = (() => { try { return window.self !== window.top; } catch { return true; } })();
 const page = () => { try { return EMBED ? window.top.location : location; } catch { return location; } };
+function track(event, fields = {}) {
+  const data = {event, page_path:page().pathname, ...fields};
+  try {
+    if (EMBED && window.top.dataLayer) {
+      window.top.dataLayer.push(data);
+      return;
+    }
+  } catch { /* The embedding page is on another origin. */ }
+  window.dataLayer?.push(data);
+}
 if (EMBED) document.documentElement.classList.add("embedded");
 const INQUIRY_ENDPOINT = "/api/inquiry";
 const INQUIRY_LIVE = /(^|\.)domexpertmebel\.com$/.test(location.hostname);
@@ -84,6 +94,8 @@ try {
 } catch { /* без достъп до адреса */ }
 let showroom = null;
 let quoteMode = "project";
+let estimateRequested = false;
+let estimateSeen = false;
 
 // --- Състояние: зареждане, проверка, стил, гама и материал ---
 function load() {
@@ -254,8 +266,7 @@ const styleStep = ["Стил", () => {
 // Стъпка 1: каква мебел (вместо лентата с мебели горе).
 const TYPE_TEXT = {kitchen:"Права, Г, П или с остров", wardrobe:"На панти, плъзгащ или стъклен", walkin:"По една, две или три стени", bedroom:"Табла, шкафове и нощни шкафчета", tv:"Холна секция и ТВ стена", entry:"Шкаф, пейка и закачалки", office:"Бюро, рафтове и шкафове"};
 const typeStep = ["Мебел", () => `<h2>Какво ще правим?</h2><p class="hint">Изберете мебелта. После модел, стил и размери – стъпка по стъпка.</p>
-  <div class="kinds">${types.map(([id, label, path]) => `<button type="button" class="kind" data-furniture="${id}" ${pressed(state.type, id)}>${icon(path, "0 0 24 24")}<strong>${label}</strong><small>${TYPE_TEXT[id]}</small></button>`).join("")}
-    <button type="button" class="kind idea" data-action="idea">${icon('<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20h5"/>', "0 0 24 24")}<strong>Своя идея</strong><small>Изпратете скица или снимка</small></button></div>`];
+  <div class="kinds">${types.map(([id, label, path]) => `<button type="button" class="kind" data-furniture="${id}" ${pressed(state.type, id)}>${icon(path, "0 0 24 24")}<strong>${label}</strong><small>${TYPE_TEXT[id]}</small></button>`).join("")}</div>`];
 
 const modelStep = ["Модел", () => {
   const models = MODELS[state.type];
@@ -410,23 +421,30 @@ function recap() {
 const priceBlock = () => {
   const r = price(state);
   return `<h3>Ориентировъчна цена с ДДС</h3><div class="tiers">${Object.entries(tierNames).map(([id, [label, text]]) => `<button type="button" class="tier" data-key="tier" data-value="${id}" ${pressed(state.tier, id)}>
-    <span><strong>${label}</strong><small>${text}</small></span><b>${money(price(state, id).total)}</b></button>`).join("")}</div><p class="hint">Избрано: ${money(r.total)}, ориентировъчно с ДДС. Точната сума е в писмената оферта.</p>`;
+    <span><strong>${label}</strong><small>${text}</small></span><b>${money(price(state, id).total)}</b></button>`).join("")}</div>
+    <p class="hint">Ориентир за избрания вариант: ${money(r.total)} с ДДС. ${isKitchen() ? "Включено е вграждането на избраните уреди. Цената на самите уреди се уточнява отделно. " : ""}Уточняваме размера, доставката и монтажа в писмената оферта.</p>`;
 };
 const sendStep = ["Готово", () => `<h2>Вашият проект</h2><p class="hint">Проверете изборите и изпратете проекта. Ще Ви се обадим, за да уточним размерите и да Ви изпратим оферта.</p>
   <dl class="recap">${recap().map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-  ${SHOW_PRICES ? priceBlock() : ""}
+  ${SHOW_PRICES ? `<div id="estimate-details" hidden>${priceBlock()}</div>` : ""}
   <ul class="facts"><li>Безплатна 2D картина на мебелта по снимка на Вашето помещение.</li><li>Платеният 3D проект и огледът на адрес се приспадат от цената на поръчката.</li>
     <li>Монтажът в София най-често е включен.</li><li>Срок ${OFFER.term} · гаранция ${OFFER.warranty}.</li></ul>
   <p class="hint">Готово! Натиснете „Изпратете проекта“ долу – ще Ви се обадим.</p>
   <div class="actions">
     <button type="button" class="secondary" data-action="share">Копирайте линк към проекта</button>
-    <button type="button" class="secondary" data-action="download">Свалете снимка</button>
-    <button type="button" class="ghost" data-action="idea">Имате своя идея? Изпратете ни я</button></div>`];
+    <button type="button" class="secondary" data-action="download">Свалете снимка</button></div>`];
 kitchenSteps.push(sendStep);
 furnSteps.push(sendStep);
 
 const dimsText = () => {
-  if (isKitchen()) return cm(state.walls.A);
+  if (isKitchen()) {
+    const runs = kitchenRuns(state);
+    const walls = [cm(state.walls.A)];
+    if (runs.B) walls.push(cm(state.walls.B));
+    if (runs.C) walls.push(cm(state.walls.C));
+    if (runs.island) walls.push(`остров ${cm(state.island.len)}`);
+    return walls.join(" + ");
+  }
   const f = state.furn[state.type];
   return state.type === "walkin" ? `${FURN_OPTIONS.shape[f.shape]} · ${cm(f.A)}` : `Ширина ${cm(f.width)}`;
 };
@@ -444,7 +462,7 @@ function render() {
   const scroll = body.scrollTop;
   body.innerHTML = steps[step][1]();
   body.scrollTop = scroll;
-  // Долната лента: Назад · цена · Напред. На последната стъпка „Напред“ става „Изпратете проекта“.
+  // На последната стъпка „Напред“ става „Изпратете проекта“.
   const back = $("#step-back"), next = $("#step-next");
   back.style.visibility = step ? "visible" : "hidden";
   back.dataset.step = String(Math.max(0, step - 1));
@@ -463,20 +481,22 @@ function render() {
   $("#stage-name").textContent = st.name;
   $("#stage-text").textContent = `${pal ? pal.name : "Собствена гама"} · ${C.materials[state.material].name}`;
   $("#stage-palettes").innerHTML = `<span>Гама</span>${st.palettes.map(id => `<button type="button" data-palette="${id}" title="${esc(C.palettes[id].name)}" aria-label="Гама ${esc(C.palettes[id].name)}" ${pressed(state.palette, id)}>${paletteDot(id)}</button>`).join("")}`;
-  if (SHOW_PRICES) {
-    showPrice(price(state).total);
-    $("#tier-label").textContent = `${isKitchen() ? "Кухня" : FURN_NAMES[state.type]} · ${MODELS[state.type][currentModel()]?.name || ""} · ${dimsText()}`;
-  } else {
-    $("#price").textContent = isKitchen() ? "Кухня" : FURN_NAMES[state.type];
-    $("#tier-label").textContent = dimsText();
-  }
+  renderEstimate();
 }
 
-function refreshPrice() {
-  if (SHOW_PRICES) {
-    showPrice(price(state).total);
-    $("#tier-label").textContent = `${isKitchen() ? "Кухня" : FURN_NAMES[state.type]} · ${MODELS[state.type][currentModel()]?.name || ""} · ${dimsText()}`;
-  }
+function renderEstimate() {
+  const visible = SHOW_PRICES && estimateRequested;
+  const toggle = $("#estimate-toggle");
+  const details = $("#estimate-details");
+  if (details) details.hidden = !visible;
+  toggle.hidden = !SHOW_PRICES;
+  toggle.setAttribute("aria-controls", details ? "estimate estimate-details" : "estimate");
+  toggle.setAttribute("aria-expanded", String(visible));
+  toggle.textContent = visible ? "Скрийте ориентир" : "Вижте ориентир";
+  $("#estimate").hidden = !visible;
+  if (!visible) return;
+  showPrice(price(state).total);
+  $("#tier-label").textContent = dimsText();
 }
 // Цената „брои“ до новата сума, вместо да скача.
 let shownPrice = null, priceFrame = 0;
@@ -511,7 +531,7 @@ function toPanelTop() {
 let buildTimer = 0;
 function changed(rebuild = true, panel = true) {
   save();
-  if (panel) render(); else refreshPrice();
+  if (panel) render(); else renderEstimate();
   if (!rebuild || !showroom) return;
   clearTimeout(buildTimer);
   buildTimer = setTimeout(() => showroom.build(state), 30);
@@ -521,11 +541,30 @@ const parse = (value, type) => type === "num" ? Number(value) : value;
 const COLOR_KEYS = ["top", "finish", "wall"];
 const UI_KEYS = ["applyTo", "tier", "hardware"];
 document.addEventListener("click", event => {
+  const call = event.target.closest('a[href^="tel:"]');
+  if (call) track("click_to_call", {lead_source:"konfigurator", phone_number:call.getAttribute("href").slice(4)});
   const el = event.target.closest("button,[data-action]");
   if (!el) return;
+  if (el.id === "estimate-toggle") {
+    estimateRequested = !estimateRequested;
+    renderEstimate();
+    if (estimateRequested && !estimateSeen) {
+      estimateSeen = true;
+      track("konfigurator_estimate_view", {furniture_type:state.type});
+    }
+    return;
+  }
   if (el.dataset.step !== undefined) { step = Number(el.dataset.step); render(); toPanelTop(); return; }
   if (el.dataset.furniture) {
-    if (state.type !== el.dataset.furniture) { state.type = el.dataset.furniture; step = 0; maxStep = 0; state.applyTo = isKitchen() ? "all" : "lower"; changed(); }
+    if (state.type !== el.dataset.furniture) {
+      state.type = el.dataset.furniture;
+      step = 0;
+      maxStep = 0;
+      estimateRequested = false;
+      estimateSeen = false;
+      state.applyTo = isKitchen() ? "all" : "lower";
+      changed();
+    }
     return;
   }
   if (el.dataset.action === "all-palettes") { showAllPalettes = !showAllPalettes; render(); return; }
@@ -617,11 +656,11 @@ function summary() {
 function openQuote(mode) {
   quoteMode = mode;
   const project = mode === "project" && !!showroom;
-  $("#quote-title").textContent = mode === "project" ? "Изпратете проекта" : "Изпратете ни Вашата идея";
+  $("#quote-title").textContent = mode === "project" ? "Изпратете проекта" : "Запитване за оферта";
   $("#shot").hidden = !project;
   $("#quote-lead").textContent = mode === "project"
     ? "Снимката и всички избори стигат до нас заедно със запитването. Ще Ви се обадим, за да уточним детайлите и да Ви изпратим оферта."
-    : "Ако идеята Ви е по-сложна от калкулатора, опишете я и прикачете скица, снимка или план. Ще Ви се обадим с предложение.";
+    : "Изпратете размери, кратко описание, снимка или скица. Ще Ви се обадим, за да уточним проекта и да подготвим оферта.";
   $("#notes-text").textContent = mode === "project" ? "Бележки" : "Опишете идеята";
   $("#quote-status").textContent = "";
   $("#quote-status").classList.remove("ok");
@@ -631,6 +670,7 @@ function openQuote(mode) {
     $("#shot-text").textContent = `${isKitchen() ? "Кухня" : FURN_NAMES[state.type]} · ${C.styles[state.style].name} · ${pal ? pal.name : "собствена гама"}`;
   }
   $("#quote").showModal();
+  track("konfigurator_quote_open", {lead_source:`konfigurator-${mode}`});
 }
 
 // Снимките се смаляват до ~1600 px JPEG: формата на сайта приема до 5 снимки, всяка под 1,5 MB, общо до 4 MB.
@@ -672,9 +712,12 @@ $("#quote-form").addEventListener("submit", async event => {
   data.append("city", form.elements.city.value);
   data.append("service", isKitchen() ? "Кухня по поръчка" : `${FURN_NAMES[state.type]} по поръчка`);
   const picture = form.elements.picture.checked ? "Иска безплатна 2D картина по снимката.\n" : "";
-  const head = quoteMode === "idea" ? "Идея от клиента (бутон „Имате своя идея?“)\n" : "";
+  const head = quoteMode === "idea" ? "Запитване за оферта от калкулатора\n" : "";
   data.append("message", head + picture + (quoteMode === "project" ? summary() : "") + (notes ? `\n\n${quoteMode === "idea" ? "Идея" : "Бележки"}: ${notes}` : ""));
-  data.append("source_page", `3D калкулатор за мебели (${decodeURIComponent(location.pathname)})`);
+  const leadSource = `konfigurator-${quoteMode}`;
+  const sawEstimate = estimateSeen;
+  const estimateContext = SHOW_PRICES ? ` · отворен ценови ориентир: ${sawEstimate ? "да" : "не"}` : "";
+  data.append("source_page", `3D калкулатор за мебели (${decodeURIComponent(page().pathname)})${estimateContext}`);
   const submit = form.querySelector("[type=submit]");
   submit.disabled = true;
   status.textContent = "Изпращаме…";
@@ -695,7 +738,7 @@ $("#quote-form").addEventListener("submit", async event => {
     status.textContent = "Благодарим! Получихме запитването и ще Ви се обадим.";
     status.classList.add("ok");
     form.reset();
-    window.dataLayer?.push({event:"generate_lead", lead_source:`konfigurator-${quoteMode}`});
+    track("generate_lead", {lead_source:leadSource, estimate_seen:sawEstimate});
   } catch (error) {
     status.textContent = `${error?.message ? `${error.message}. ` : ""}Запитването не се изпрати. Обадете се на ${OFFER.phone} или опитайте отново.`;
   } finally {
@@ -704,6 +747,7 @@ $("#quote-form").addEventListener("submit", async event => {
 });
 
 render();
+track("konfigurator_view");
 try {
   showroom = new Showroom($("#viewport"));
   showroom.build(state);

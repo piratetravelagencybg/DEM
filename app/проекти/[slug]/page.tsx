@@ -181,7 +181,9 @@ export default function ProjectPage({ params }: Props) {
             description: project.description,
             thumbnailUrl: `${SITE_URL}${project.video.poster}`,
             contentUrl: `${SITE_URL}${project.video.src}`,
-            uploadDate: project.video.uploadDate,
+            uploadDate: /^\d{4}-\d{2}-\d{2}$/.test(project.video.uploadDate)
+              ? `${project.video.uploadDate}T00:00:00Z`
+              : project.video.uploadDate,
           }).replace(/</g, '\\u003c') }}
         />
       )}
@@ -266,6 +268,15 @@ export default function ProjectPage({ params }: Props) {
                             Вижте цени и още реализации на{' '}
                             <Link href="/софия/кухни-по-поръчка/" className="font-medium text-walnut-dark underline underline-offset-2">
                               кухни по поръчка в София
+                            </Link>
+                            .
+                          </p>
+                        )}
+                        {project.slug === 'kuhnya-klasicheska-sandanski' && (
+                          <p className="mt-3 font-body text-sm leading-relaxed text-warm-gray sm:text-base">
+                            Вижте как подготвяме проект по снимки и размери за{' '}
+                            <Link href="/петрич/" className="font-medium text-walnut-dark underline underline-offset-2">
+                              кухни и мебели по поръчка в Петрич
                             </Link>
                             .
                           </p>

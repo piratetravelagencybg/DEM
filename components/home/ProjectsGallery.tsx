@@ -65,7 +65,15 @@ export default function ProjectsGallery() {
               Проектни казуси
             </h2>
             <p className="mt-3 max-w-2xl font-body text-sm leading-relaxed text-warm-gray">
-              Реализирани обекти и 3D проекти от нашата работилница.
+              Разгледайте{' '}
+              <Link href="/софия/кухни-по-поръчка/" className="font-medium text-walnut-dark underline underline-offset-2">
+                кухни по поръчка в София
+              </Link>
+              {' '}и нашите проекти за{' '}
+              <Link href="/благоевград/" className="font-medium text-walnut-dark underline underline-offset-2">
+                мебели по поръчка в Благоевград
+              </Link>
+              .
             </p>
           </div>
           <Link
