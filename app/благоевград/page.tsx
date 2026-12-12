@@ -146,6 +146,16 @@ const guideLinks = [
     description: 'Практично обяснение на основните фактори в офертата.',
   },
   {
+    href: '/блог/kakvo-vklyuchva-3d-proekt-na-kuhnya/',
+    label: 'Какво включва 3D проектът',
+    description: 'Какво ще видите преди изработка.',
+  },
+  {
+    href: '/блог/podgotovka-predi-montazh-na-kuhnya/',
+    label: 'Подготовка преди монтаж',
+    description: 'Какво да е готово, преди да монтираме.',
+  },
+  {
     href: '/проекти/',
     label: 'Всички реализирани проекти',
     description: 'Разгледайте примери от Благоевград, София и региона.',
