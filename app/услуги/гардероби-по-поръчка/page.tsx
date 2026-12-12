@@ -103,6 +103,7 @@ export default function GarderobPage() {
       features={service.features}
       faq={service.faq}
       slug={service.slug}
+      cityLinksExtra={[{ label: 'Гардероби по поръчка в София', href: '/софия/гардероби-по-поръчка/' }]}
       schemaDescription="Проектиране, изработка и монтаж на вградени и корпусни гардероби по поръчка в Благоевград, София и региона."
     >
       <ServiceGuide
