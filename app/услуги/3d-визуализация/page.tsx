@@ -9,7 +9,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 const service = services.find((s) => s.id === '3d-visualization')!
 
 export const metadata: Metadata = completePageMetadata({
-  title: { absolute: '3D визуализация на кухня и мебели – от 100 € | Дом Експерт Мебел' },
+  title: { absolute: '3D визуализация на кухня и мебели | Дом Експерт Мебел' },
   description: 'Вижте кухнята си в 3D преди изработка. 3D проект на кухня от 100 €, на гардероб, спалня или дневна от 50 € – приспада се при поръчка. И дистанционно.',
   alternates: { canonical: 'https://domexpertmebel.com/услуги/3d-визуализация/' },
   openGraph: {
