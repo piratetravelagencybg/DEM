@@ -87,7 +87,7 @@ export default function Kalkulator3D() {
             href={HREF}
             className="group block overflow-hidden rounded-[16px]"
             style={{ background: '#0F0C0A', border: '1px solid rgba(246,239,228,0.1)', boxShadow: '0 40px 90px rgba(0,0,0,0.45)' }}
-            aria-label="Отворете 3D калкулатора за мебели по поръчка"
+            aria-label="domexpertmebel.com/3d-калкулатор – отворете 3D калкулатора за мебели по поръчка"
           >
             <div className="flex items-center gap-1.5 px-4 py-2.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: '#E0675B' }} />
