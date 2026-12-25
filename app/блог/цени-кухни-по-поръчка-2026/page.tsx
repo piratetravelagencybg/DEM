@@ -137,6 +137,14 @@ export default function KitchenPrices2026Page() {
               <Link href="/3d-калкулатор/#t=kitchen" className="text-walnut font-medium underline underline-offset-2 hover:no-underline">
                 3D калкулатора за кухня
               </Link>
+              . За София имаме{' '}
+              <Link href="/блог/kolko-struva-kuhnya-po-poruchka-sofia-2026/" className="text-walnut font-medium underline underline-offset-2 hover:no-underline">
+                примерни сметки по линеен метър
+              </Link>
+              {' '}и{' '}
+              <Link href="/софия/кухни-по-поръчка/" className="text-walnut font-medium underline underline-offset-2 hover:no-underline">
+                реализирани кухни в София
+              </Link>
               .
             </p>
           </div>

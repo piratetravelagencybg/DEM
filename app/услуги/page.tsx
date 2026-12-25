@@ -8,6 +8,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import services from '@/data/services.json'
 import { getImageDisclosure } from '@/lib/image-credits'
 import { createPageMetadata } from '@/lib/seo'
+import CityLinks, { SOFIA_SERVICE_LINKS } from '@/components/ui/CityLinks'
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Услуги — Мебели по поръчка | Дом Експерт Мебел',
@@ -158,6 +159,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </div>
+      <CityLinks title="Мебели по поръчка в градовете, които обслужваме" extra={SOFIA_SERVICE_LINKS} />
       <CTABar />
     </>
   )

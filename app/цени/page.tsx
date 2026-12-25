@@ -5,6 +5,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { completePageMetadata } from '@/lib/seo'
 import { SITE_CONFIG } from '@/lib/site-config'
+import CityLinks, { SOFIA_SERVICE_LINKS } from '@/components/ui/CityLinks'
 
 const PAGE_URL = 'https://domexpertmebel.com/цени/'
 const TITLE = 'Цени – оглед, 3D проект и интериорен дизайн | Дом Експерт'
@@ -230,6 +231,7 @@ export default function PricesPage() {
           </p>
         </div>
       </section>
+      <CityLinks title="Мебели по поръчка в градовете, които обслужваме" extra={SOFIA_SERVICE_LINKS} />
     </>
   )
 }

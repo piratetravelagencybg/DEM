@@ -8,6 +8,12 @@ const CITY_LINKS = [
   { city: 'Петрич', href: '/петрич/' },
 ]
 
+/** The Sofia service pages, for use as `extra` links. */
+export const SOFIA_SERVICE_LINKS = [
+  { label: 'Кухни по поръчка в София', href: '/софия/кухни-по-поръчка/' },
+  { label: 'Гардероби по поръчка в София', href: '/софия/гардероби-по-поръчка/' },
+]
+
 /** Links from a service page to every city page, plus optional extra links. */
 export default function CityLinks({
   title,

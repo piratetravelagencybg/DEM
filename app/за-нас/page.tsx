@@ -7,6 +7,7 @@ import LocalBusinessSchema from '@/components/seo/LocalBusinessSchema'
 import AnimatedStats from '@/components/about/AnimatedStats'
 import { getImageCredit, getImageDisclosure } from '@/lib/image-credits'
 import { completePageMetadata } from '@/lib/seo'
+import CityLinks, { SOFIA_SERVICE_LINKS } from '@/components/ui/CityLinks'
 
 const aboutHeroImage = '/images/visualizations/03-home-hero-open-plan-kitchen-03.webp'
 const storyImage = '/images/stock/material-samples-pexels.webp'
@@ -460,6 +461,7 @@ export default function AboutPage() {
         </section>
 
       </article>
+      <CityLinks title="Мебели по поръчка в градовете, които обслужваме" extra={SOFIA_SERVICE_LINKS} />
     </>
   )
 }

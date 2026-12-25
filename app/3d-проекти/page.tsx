@@ -5,6 +5,7 @@ import { ArrowRight, Eye } from 'lucide-react'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { completePageMetadata } from '@/lib/seo'
 import { projectHref, projectPlace, projects as allProjects } from '@/lib/projects'
+import CityLinks, { SOFIA_SERVICE_LINKS } from '@/components/ui/CityLinks'
 
 export const metadata: Metadata = completePageMetadata({
   title: { absolute: '3D проекти и интериорен дизайн – портфолио | Дом Експерт' },
@@ -162,6 +163,7 @@ export default function PortfolioHubPage() {
           </div>
         </div>
       </section>
+      <CityLinks title="Мебели по поръчка в градовете, които обслужваме" extra={SOFIA_SERVICE_LINKS} />
     </>
   )
 }

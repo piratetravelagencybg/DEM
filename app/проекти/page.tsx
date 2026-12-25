@@ -7,6 +7,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import ProjectFilter from '@/components/ui/ProjectFilter'
 import { projectHref, projectSummary, projects } from '@/lib/projects'
 import { createPageMetadata } from '@/lib/seo'
+import CityLinks, { SOFIA_SERVICE_LINKS } from '@/components/ui/CityLinks'
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Проектни казуси за мебели по поръчка | Дом Експерт Мебел',
@@ -129,6 +130,7 @@ export default function ProjectsPage() {
           </section>
         </div>
       </div>
+      <CityLinks title="Мебели по поръчка в градовете, които обслужваме" extra={SOFIA_SERVICE_LINKS} />
       <CTABar />
     </>
   )
