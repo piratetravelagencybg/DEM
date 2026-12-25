@@ -7,6 +7,7 @@ import {
   projectImageBadge,
   projectStatusLabel,
   type Project,
+  projectSummary,
 } from '@/lib/projects'
 
 export const categoryLabels: Record<string, string> = {
@@ -69,7 +70,7 @@ export default function ProjectCards({
                 {[project.city, project.duration].filter(Boolean).join(' · ')}
               </p>
             )}
-            <p className="font-body text-warm-gray text-sm mt-2 line-clamp-2">{project.description}</p>
+            <p className="font-body text-warm-gray text-sm mt-2 line-clamp-2">{projectSummary(project)}</p>
           </div>
         </Link>
       ))}

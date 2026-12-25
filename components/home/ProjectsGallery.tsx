@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { ArrowRight, MapPin, Clock } from 'lucide-react'
 import { motion, useInView } from 'framer-motion'
 import { useRef, useEffect } from 'react'
-import { projectHref, projectImageAlt, projectImageBadge, projects } from '@/lib/projects'
+import { projectHref, projectImageAlt, projectImageBadge, projectSummary, projects } from '@/lib/projects'
 
 const TICK_MS = 2600
 
@@ -134,7 +134,7 @@ export default function ProjectsGallery() {
                   {project.title}
                 </h3>
                 <p className="mb-3 hidden font-body text-[0.82rem] text-white/50 md:line-clamp-2">
-                  {project.description}
+                  {projectSummary(project)}
                 </p>
                 <div className="hidden items-center gap-1.5 font-body text-[0.82rem] font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:inline-flex">
                   Виж проекта <ArrowRight size={12} style={{ color: '#C4A882' }} />

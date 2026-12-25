@@ -5,7 +5,7 @@ import SectionHeader from '@/components/ui/SectionHeader'
 import CTABar from '@/components/home/CTABar'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import ProjectFilter from '@/components/ui/ProjectFilter'
-import { projectHref, projects } from '@/lib/projects'
+import { projectHref, projectSummary, projects } from '@/lib/projects'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
@@ -44,7 +44,7 @@ const projectListSchema = {
         '@id': url,
         url,
         name,
-        description: project.description,
+        description: projectSummary(project),
       },
     }
   }),

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Eye } from 'lucide-react'
-import { projectHref, projectPlace, projects as allProjects } from '@/lib/projects'
+import { projectHref, projectPlace, projectSummary, projects as allProjects } from '@/lib/projects'
 
 const CATEGORY_LABELS: Record<string, string> = { kuhni: 'Кухня', saloni: 'Салон за красота' }
 
@@ -11,7 +11,7 @@ const projects3D = allProjects
     slug: project.slug,
     href: projectHref(project),
     title: project.title + projectPlace(project),
-    description: project.description,
+    description: projectSummary(project),
     image: project.images[0],
     category: CATEGORY_LABELS[project.category] ?? 'Мебели по поръчка',
     style: '3D визуализация',

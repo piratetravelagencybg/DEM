@@ -8,7 +8,7 @@ import GoogleReviews from '@/components/home/GoogleReviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import ServiceSchema from '@/components/seo/ServiceSchema'
-import { projectHref, projectImageAlt, projectStatusLabel, projects } from '@/lib/projects'
+import { projectHref, projectImageAlt, projectStatusLabel, projectSummary, projects } from '@/lib/projects'
 import type { ComponentProps } from 'react'
 
 type GuideProps = ComponentProps<typeof ServiceGuide>
@@ -179,7 +179,7 @@ export default function CityLandingTemplate({
           title={`${project.title} в ${project.city}`}
           eyebrow={projectStatusLabel(project)}
           imageAlt={projectImageAlt(project)}
-          description={project.description}
+          description={projectSummary(project)}
           city={project.city}
           duration={project.duration}
           image={project.images[0]}
