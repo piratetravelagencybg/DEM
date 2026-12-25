@@ -28,6 +28,8 @@ export type BlogBlock =
 export interface BlogPost {
   slug: string
   title: string
+  /** Shorter <title> for search results when `title` is over 60 characters. */
+  seoTitle?: string
   description: string
   category: string
   date: string
@@ -362,6 +364,7 @@ const drafts: BlogPostDraft[] = [
   {
     slug: 'mebeli-po-poruchka-tendentsii-2026',
     title: 'Мебели по поръчка през 2026 г. — практични насоки отвъд тенденциите',
+    seoTitle: 'Мебели по поръчка: практични насоки отвъд тенденциите',
     description:
       'Как да използвате актуалните идеи за топли декори, скрито съхранение и осветление, без да жертвате удобството и поддръжката.',
     category: 'Съвети',
@@ -631,6 +634,7 @@ const drafts: BlogPostDraft[] = [
   {
     slug: 'remont-kuhnya-blagoevgrad-razmeri-i-poruchka',
     title: 'Ремонт на кухня в Благоевград: кога се вземат размери и кога се поръчва?',
+    seoTitle: 'Ремонт на кухня в Благоевград: кога се вземат размери',
     description:
       'Практичен график за кухня при ремонт: проект, инсталации, окончателно измерване, уреди, производство и монтаж без конфликт между дейностите.',
     category: 'Кухни',
@@ -779,6 +783,7 @@ const drafts: BlogPostDraft[] = [
   {
     slug: 'gotovi-mebeli-za-detska-staya-checklist',
     title: 'Готови мебели за детска стая: размери, безопасност и съхранение',
+    seoTitle: 'Готови мебели за детска стая: размери и безопасност',
     description:
       'Чеклист за избор на готово легло, гардероб, бюро и съхранение в детска стая с внимание към размерите, закрепването и ежедневната употреба.',
     category: 'Детска стая',
@@ -1451,6 +1456,7 @@ const drafts: BlogPostDraft[] = [
   {
     slug: 'mebeli-za-antre-malko-prostranstvo',
     title: 'Мебели за антре в малко пространство: идеи за панелка и тесен коридор',
+    seoTitle: 'Мебели за малко антре: идеи за панелка и тесен коридор',
     description:
       'Мебели за антре в малко пространство: шкаф за обувки със седалка, закачалка, огледало, дълбочина 30–40 см и гардероб в ниша по поръчка. Реален модел от каталога.',
     category: 'Съвети',

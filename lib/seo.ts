@@ -89,6 +89,9 @@ function buildSocialImage(
 export function shortenSeoTitle(value: string, maxLength = TITLE_MAX_LENGTH) {
   const normalized = value.replace(/\s+/g, ' ').trim()
   if (normalized.length <= maxLength) return normalized
+  // Drop only the brand suffix when the title itself fits, instead of cutting the title.
+  const brandStart = normalized.lastIndexOf(' | ')
+  if (brandStart >= Math.floor(maxLength * 0.55) && brandStart <= maxLength) return normalized.slice(0, brandStart)
   const candidate = normalized.slice(0, maxLength - 1)
   const lastSeparator = Math.max(candidate.lastIndexOf(' | '), candidate.lastIndexOf(' — '))
   if (lastSeparator >= Math.floor(maxLength * 0.55)) return candidate.slice(0, lastSeparator)

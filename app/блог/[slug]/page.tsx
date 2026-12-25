@@ -48,7 +48,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const imageAlt = `${post.title} – Дом Експерт Мебел`
   const socialImage = BLOG_SOCIAL_IMAGES[post.category] || '/images/og/home.webp'
   const baseMetadata = createPageMetadata({
-    title: `${post.title} | Дом Експерт Мебел`,
+    title: `${post.seoTitle ?? post.title} | Дом Експерт Мебел`,
     description,
     path: `/блог/${post.slug}/`,
     image: socialImage,
