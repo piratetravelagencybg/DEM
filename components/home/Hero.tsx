@@ -43,7 +43,7 @@ export default function Hero() {
       <div className="hidden md:block" style={{
         position: 'absolute',
         inset: 0,
-        background: 'linear-gradient(180deg, rgba(10,7,4,0.60) 0%, rgba(10,7,4,0.0) 32%, rgba(10,7,4,0.0) 50%, rgba(10,7,4,0.60) 72%, rgba(10,7,4,0.88) 100%)',
+        background: 'linear-gradient(90deg, rgba(10,7,4,0.62) 0%, rgba(10,7,4,0.46) 30%, rgba(10,7,4,0) 62%), linear-gradient(180deg, rgba(10,7,4,0.60) 0%, rgba(10,7,4,0.0) 32%, rgba(10,7,4,0.0) 50%, rgba(10,7,4,0.60) 72%, rgba(10,7,4,0.88) 100%)',
         zIndex: 1,
       }} />
       <div className="absolute inset-0 z-[1] md:hidden" style={{
@@ -123,8 +123,9 @@ export default function Hero() {
             fontFamily: 'var(--font-body)',
             fontSize: '0.97rem',
             lineHeight: 1.7,
-            color: 'rgba(255,255,255,0.78)',
-            maxWidth: '34ch',
+            color: 'rgba(255,255,255,0.9)',
+            maxWidth: '46ch',
+            textWrap: 'balance',
           }}
         >
           Проектираме, изработваме и монтираме кухни, гардероби и спални за домове с характер.

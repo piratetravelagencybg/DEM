@@ -31,7 +31,6 @@ export default function CTABar() {
         >
           <a
             href="tel:+359876081199"
-            aria-label="0876 081 199 – Позвъни директно"
             style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, padding: '4px 7px', textDecoration: 'none' }}
           >
             <div
