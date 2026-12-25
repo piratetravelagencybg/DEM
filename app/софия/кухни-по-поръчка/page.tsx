@@ -12,7 +12,10 @@ import { projectsByCity } from '@/lib/projects'
 import { completePageMetadata } from '@/lib/seo'
 
 const PAGE_URL = 'https://domexpertmebel.com/софия/кухни-по-поръчка/'
-const TITLE = 'Кухни по поръчка в София | Цени и реални проекти'
+// Rates used in the published price guide linked below.
+const chipboardPerMeter = 700
+const mdfPerMeter = 1000
+const TITLE = `Кухни по поръчка в София от ${chipboardPerMeter} €/л.м. | Реални проекти`
 const DESCRIPTION = 'Вижте реализирани кухни в София и примерни цени с ДДС. Предлагаме 3D проект, собствена изработка и монтаж. Изпратете снимки и размери за ориентир.'
 const PRICE_GUIDE_PATH = '/блог/kolko-struva-kuhnya-po-poruchka-sofia-2026/'
 
@@ -43,9 +46,6 @@ const sofiaKitchens = projectsByCity('София').flatMap((project) => {
     : []
 })
 
-// Rates used in the published price guide linked above.
-const chipboardPerMeter = 700
-const mdfPerMeter = 1000
 const currency = '€'
 const budgetExamples = [
   { title: 'Права кухня с фронтове от ПДЧ', meters: 2.4, rate: chipboardPerMeter },
