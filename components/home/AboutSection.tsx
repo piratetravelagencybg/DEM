@@ -106,7 +106,7 @@ export default function AboutSection() {
             >
               Проектираме и изработваме мебели по поръчка от 2012 г. — от{' '}
               <Link href="/благоевград/" className="text-white underline underline-offset-2 hover:no-underline">
-                мебели по поръчка в Благоевград
+                кухни и гардероби по поръчка в Благоевград
               </Link>
               , където е работилницата ни, до{' '}
               <Link href="/софия/" className="text-white underline underline-offset-2 hover:no-underline">

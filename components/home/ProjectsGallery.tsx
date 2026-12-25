@@ -71,7 +71,7 @@ export default function ProjectsGallery() {
               </Link>
               {' '}и нашите проекти за{' '}
               <Link href="/благоевград/" className="font-medium text-walnut-dark underline underline-offset-2">
-                мебели по поръчка в Благоевград
+                кухни и гардероби по поръчка в Благоевград
               </Link>
               .
             </p>

@@ -15,7 +15,7 @@ import { projectsByCity } from '@/lib/projects'
 import { completePageMetadata } from '@/lib/seo'
 import { WHOLE_HOME_OFFER } from '@/lib/whole-home'
 
-const TITLE = 'Мебели по поръчка в Благоевград | Дом Експерт Мебел'
+const TITLE = 'Кухни и гардероби по поръчка Благоевград | Дом Експерт Мебел'
 const DESCRIPTION = 'Кухни, гардероби и спални по поръчка в Благоевград. Собствена работилница от 2012 г., оглед на адрес, 3D проект, доставка и монтаж от нашия екип.'
 
 export const metadata: Metadata = completePageMetadata({
@@ -219,7 +219,7 @@ export default function BlagoevgradPage() {
             <div className="space-y-6">
               <span className="eyebrow-pill">Благоевград</span>
               <h1 className="font-display font-bold text-charcoal leading-[1.05]" style={{ fontSize: 'var(--text-h1)' }}>
-                Мебели по поръчка в Благоевград
+                Кухни и гардероби по поръчка в Благоевград
               </h1>
               <p className="font-body text-warm-gray leading-relaxed" style={{ fontSize: '1.05rem' }}>
                 Дом Експерт Мебел е семейна мебелна работилница в Благоевград, която от 2012 г. проектира и изработва кухни, гардероби, спални и офис мебели по поръчка — с 3D проект преди изработка и монтаж от нашия екип. Огледът е 50 €, 3D проектът е от 100 € за кухня и от 50 € за друга мебел (и двете се приспадат при поръчка), а изработката отнема 4–6 седмици след одобрение.
