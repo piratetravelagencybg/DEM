@@ -187,7 +187,7 @@ export default function PricesPage() {
           <ul className="space-y-2 mt-8">
             {[
               `Изработка ${SITE_CONFIG.stats.deliveryTime} след одобрение на проекта`,
-              `${SITE_CONFIG.stats.warranty} гаранция`,
+              `Гаранция ${SITE_CONFIG.stats.warranty}`,
               SITE_CONFIG.services.assemblyIncluded,
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5 font-body text-charcoal" style={{ fontSize: '0.93rem' }}>

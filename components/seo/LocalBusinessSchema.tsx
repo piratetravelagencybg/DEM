@@ -7,7 +7,7 @@ export default function LocalBusinessSchema() {
     '@id': `${SITE_CONFIG.siteUrl}/#business`,
     name: SITE_CONFIG.name,
     alternateName: 'Дом Експерт',
-    description: 'Семейна фирма за мебели по поръчка в Благоевград, София и региона. Оглед 50 €, приспадат се, платен 3D проект с приспадане при поръчка и 2 години гаранция.',
+    description: 'Семейна фирма за мебели по поръчка в Благоевград, София и региона. Оглед 50 €, приспадат се, платен 3D проект с приспадане при поръчка и 5 години гаранция на корпуса.',
     foundingDate: SITE_CONFIG.foundingDate,
     parentOrganization: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
     url: SITE_CONFIG.siteUrl,

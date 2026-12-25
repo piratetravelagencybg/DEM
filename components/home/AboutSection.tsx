@@ -14,7 +14,7 @@ const aboutImageDisclosure = getImageDisclosure(aboutImage)
 const stats = [
   { value: `${SITE_CONFIG.stats.experienceYears}+`, label: 'Години опит' },
   { value: '100+', label: 'Проекта' },
-  { value: '2 г.', label: 'Гаранция' },
+  { value: '5 г.', label: 'Гаранция корпус' },
 ]
 
 export default function AboutSection() {
@@ -192,7 +192,7 @@ export default function AboutSection() {
             { icon: '🪵', title: 'Материали по избор', desc: 'Според проекта и бюджета' },
             { icon: '📐', title: '3D проект', desc: 'Приспада се при поръчка' },
             { icon: '⏱', title: 'Точни срокове', desc: '4–6 седмици' },
-            { icon: '✅', title: 'Гаранция', desc: '2 години' },
+            { icon: '✅', title: 'Гаранция', desc: '5 години на корпуса' },
           ].map((q, i) => (
             <div
               key={i}

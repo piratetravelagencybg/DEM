@@ -47,8 +47,8 @@ export const SITE_CONFIG = {
     projectsCount: 100,
     projectsSofia: '30+', // потвърдено от собственика, 03.11.2026
     hasProjectsPetrich: true, // реални проекти в Петрич — потвърдено от собственика, 03.11.2026
-    warranty: '2 години',
-    warrantyYears: 2,
+    warranty: '5 години на корпуса',
+    warrantyYears: 5,
     deliveryTime: '4–6 седмици',
     deliveryWeeksMin: 4,
     deliveryWeeksMax: 6,
@@ -97,7 +97,7 @@ export const SITE_CONFIG = {
     freeConsultation: 'Консултация по телефон по снимки и размери',
     design3D: '3D проект с приспадане при поръчка',
     assemblyIncluded: 'Доставка и монтаж – уговаряме за всеки проект',
-    warranty: '2 години гаранция',
+    warranty: '5 години гаранция на корпуса',
     responseTime: 'до 24 часа',
   },
 

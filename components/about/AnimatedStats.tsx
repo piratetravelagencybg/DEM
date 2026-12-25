@@ -6,11 +6,11 @@ import { useInView } from 'framer-motion'
 const stats = [
   { target: 100, suffix: '+', label: 'Реализирани проекта', sub: 'Кухни, гардероби, спални' },
   { target: 10,  suffix: '+', label: 'Години опит',          sub: 'Опит от реални проекти' },
-  { target: 2,   suffix: ' г.', label: 'Гаранция',           sub: 'За изработените мебели' },
+  { target: 5,   suffix: ' г.', label: 'Гаранция',           sub: 'На корпуса на мебелите' },
 ]
 
 function Counter({ target, suffix, duration = 1600 }: { target: number; suffix: string; duration?: number }) {
-  const start = Math.round(target * 0.8)
+  const start = target < 10 ? target : Math.round(target * 0.8)
   const [count, setCount] = useState(start)
   const spanRef = useRef<HTMLSpanElement>(null)
   const inView = useInView(spanRef, { once: true })

@@ -164,7 +164,7 @@ export default function Hero() {
           {[
             { n: `${SITE_CONFIG.stats.experienceYears}+`, l: 'Години опит' },
             { n: '100+', l: 'Проекти' },
-            { n: '2 г.', l: 'Гаранция' },
+            { n: '5 г.', l: 'Гаранция корпус' },
           ].map((s, i) => (
             <div key={i} style={{ flex: 1, textAlign: 'center', position: 'relative' }}>
               <span style={{

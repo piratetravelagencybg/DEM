@@ -10,7 +10,7 @@ const featuredProject = projects.find((project) => project.slug === 'dnevna-po-p
 
 export const metadata: Metadata = completePageMetadata({
   title: { absolute: 'Дневни по поръчка Благоевград | Дом Експерт Мебел' },
-  description: 'Мебели за дневна по поръчка в Благоевград, София и региона. ТВ секции, стелажи и холни маси с оглед 50 €, приспадат се и 2 г. гаранция.',
+  description: 'Мебели за дневна по поръчка в Благоевград, София и региона. ТВ секции, стелажи и холни маси с оглед 50 €, приспадат се и 5 г. гаранция на корпуса.',
   alternates: { canonical: 'https://domexpertmebel.com/услуги/дневни-по-поръчка/' },
   openGraph: {
     type: 'website',
