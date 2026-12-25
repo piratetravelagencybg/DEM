@@ -124,7 +124,7 @@ export default function MobileMenu({ open, onClose, navLinks, projectsLinks, cit
                       >
                         <span
                           className="flex h-7 w-7 items-center justify-center rounded-full font-body text-[0.62rem] font-bold"
-                          style={{ background: active ? '#8B6F47' : '#F3EEE7', color: active ? '#FFFFFF' : '#8A7F75' }}
+                          style={{ background: active ? '#785E3A' : '#F3EEE7', color: active ? '#FFFFFF' : '#8A7F75' }}
                         >
                           {String(index + 1).padStart(2, '0')}
                         </span>

@@ -53,9 +53,9 @@ export default function ProductPage({ params }: Props) {
       <section style={{ paddingTop: '5.5rem', paddingBottom: '4rem' }}>
         <div className="container-main">
           <nav className="flex items-center gap-2 font-body mb-6" style={{ fontSize: '0.75rem', color: '#9B9490' }}>
-            <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+            <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
             <span>/</span>
-            <Link href="/готови-мебели/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Готови мебели</Link>
+            <Link href="/готови-мебели/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Готови мебели</Link>
             <span>/</span>
             <span style={{ color: '#3C2A18', fontWeight: 500 }}>{product.productName}</span>
           </nav>
@@ -80,7 +80,7 @@ export default function ProductPage({ params }: Props) {
                   <div className="font-body mt-1" style={{ fontSize: '0.72rem', color: '#9B9490' }}>Крайна клиентска цена</div>
                 </div>
                 <div className="ml-auto text-right">
-                  <span className="inline-flex items-center gap-1.5 font-body font-semibold" style={{ fontSize: '0.75rem', padding: '5px 12px', borderRadius: 100, background: product.availability === 'on_order' ? 'rgba(196,168,130,0.1)' : 'rgba(74,124,89,0.1)', color: product.availability === 'on_order' ? '#8B6F47' : '#3A7A50', border: `1px solid ${product.availability === 'on_order' ? 'rgba(139,111,71,0.2)' : 'rgba(74,124,89,0.25)'}` }}>
+                  <span className="inline-flex items-center gap-1.5 font-body font-semibold" style={{ fontSize: '0.75rem', padding: '5px 12px', borderRadius: 100, background: product.availability === 'on_order' ? 'rgba(196,168,130,0.1)' : 'rgba(74,124,89,0.1)', color: product.availability === 'on_order' ? '#785E3A' : '#3A7A50', border: `1px solid ${product.availability === 'on_order' ? 'rgba(139,111,71,0.2)' : 'rgba(74,124,89,0.25)'}` }}>
                     <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', display: 'inline-block' }} />
                     {getAvailabilityLabel(product.availability)}
                   </span>
@@ -118,7 +118,7 @@ export default function ProductPage({ params }: Props) {
                 </div>
               )}
 
-              <a href="tel:+359876081199" className="flex items-center justify-center gap-2 font-body font-semibold rounded-xl transition-all hover:-translate-y-0.5 mb-6" style={{ border: '1.5px solid rgba(139,111,71,0.3)', color: '#8B6F47', fontSize: '0.9rem', padding: '13px 24px', background: 'white' }}>
+              <a href="tel:+359876081199" className="flex items-center justify-center gap-2 font-body font-semibold rounded-xl transition-all hover:-translate-y-0.5 mb-6" style={{ border: '1.5px solid rgba(139,111,71,0.3)', color: '#785E3A', fontSize: '0.9rem', padding: '13px 24px', background: 'white' }}>
                 <Phone size={15} /> Обади се: 0876 081 199
               </a>
 
@@ -126,7 +126,7 @@ export default function ProductPage({ params }: Props) {
                 {[{ icon: Package, label: 'SKU', value: product.productNo || product.itemId }, { icon: Truck, label: 'Срок', value: product.deliveryDate ? `Около ${product.deliveryDate} дни` : 'По заявка' }, { icon: CheckCircle2, label: 'Наличност', value: getAvailabilityLabel(product.availability) }].map(({ icon: Icon, label, value }) => (
                   <div key={label} className="rounded-xl px-3 py-3" style={{ background: 'white', border: '1px solid #EDE5DA' }}>
                     <div className="flex items-center gap-2 mb-1">
-                      <Icon size={14} style={{ color: '#8B6F47' }} />
+                      <Icon size={14} style={{ color: '#785E3A' }} />
                       <span className="font-body font-semibold" style={{ fontSize: '0.72rem', color: '#2C2520' }}>{label}</span>
                     </div>
                     <div className="font-body" style={{ fontSize: '0.74rem', color: '#9B9490' }}>{value}</div>

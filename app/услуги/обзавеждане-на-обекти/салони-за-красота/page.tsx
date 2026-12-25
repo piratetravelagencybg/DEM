@@ -134,9 +134,9 @@ export default function BeautySalonsPage() {
         }} />
         <div className="container-main relative">
           <nav className="flex flex-wrap items-center gap-2 font-body mb-8" style={{ fontSize: '0.78rem', color: '#9B9490' }}>
-            <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+            <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
             <span>/</span>
-            <Link href="/услуги/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Услуги</Link>
+            <Link href="/услуги/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Услуги</Link>
             <span>/</span>
             <span style={{ color: '#3C2A18', fontWeight: 500 }}>Салони за красота</span>
           </nav>
@@ -167,7 +167,7 @@ export default function BeautySalonsPage() {
                       border: '1px solid rgba(139,111,71,0.13)',
                     }}
                   >
-                    <CheckCircle size={15} style={{ color: '#8B6F47', flexShrink: 0 }} aria-hidden="true" />
+                    <CheckCircle size={15} style={{ color: '#785E3A', flexShrink: 0 }} aria-hidden="true" />
                     <span className="font-body text-charcoal" style={{ fontSize: '0.88rem', fontWeight: 500 }}>{item}</span>
                   </li>
                 ))}
@@ -220,7 +220,7 @@ export default function BeautySalonsPage() {
                     className="object-cover"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-charcoal/80 px-3 py-1 font-body text-[0.65rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                  <span className="absolute left-3 top-3 rounded-full bg-charcoal/80 px-3 py-1 font-body text-[0.75rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
                     3D визуализация
                   </span>
                 </div>
@@ -398,7 +398,7 @@ export default function BeautySalonsPage() {
                 key={city.href}
                 href={city.href}
                 className="font-body font-medium"
-                style={{ padding: '8px 16px', borderRadius: 100, fontSize: '0.85rem', border: '1px solid rgba(139,111,71,0.25)', color: '#8B6F47', background: 'rgba(139,111,71,0.05)' }}
+                style={{ padding: '8px 16px', borderRadius: 100, fontSize: '0.85rem', border: '1px solid rgba(139,111,71,0.25)', color: '#785E3A', background: 'rgba(139,111,71,0.05)' }}
               >
                 Мебели по поръчка {city.label}
               </Link>

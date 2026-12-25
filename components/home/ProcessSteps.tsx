@@ -73,7 +73,7 @@ export default function ProcessSteps() {
           </h2>
           <p
             className="font-body mx-auto leading-relaxed"
-            style={{ fontSize: '1rem', maxWidth: '46ch', color: 'rgba(255,255,255,0.58)' }}
+            style={{ fontSize: '1rem', maxWidth: '46ch', color: 'rgba(255,255,255,0.72)' }}
           >
             Следваме ясен, прозрачен процес — знаете точно какво се случва на всяка стъпка.
           </p>
@@ -127,7 +127,7 @@ export default function ProcessSteps() {
                   <div className="flex items-center gap-2 mb-1">
                     <span
                       className="font-body font-bold"
-                      style={{ fontSize: '0.62rem', letterSpacing: '0.1em', color: step.color }}
+                      style={{ fontSize: '0.75rem', letterSpacing: '0.1em', color: step.color }}
                     >
                       {step.number}
                     </span>
@@ -192,7 +192,7 @@ export default function ProcessSteps() {
                     style={{
                       width: 24,
                       height: 24,
-                      fontSize: '0.62rem',
+                      fontSize: '0.75rem',
                       background: step.color,
                     }}
                   >

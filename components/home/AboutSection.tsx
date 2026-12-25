@@ -59,7 +59,7 @@ export default function AboutSection() {
           />
 
           {aboutImageDisclosure && (
-            <span className="absolute right-4 top-4 z-20 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md">
+            <span className="absolute right-4 top-4 z-20 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md">
               {aboutImageDisclosure}
             </span>
           )}
@@ -74,7 +74,7 @@ export default function AboutSection() {
               transition={{ delay: 0.2, duration: 0.4 }}
               className="font-body font-semibold uppercase self-start mb-4"
               style={{
-                fontSize: '0.65rem',
+                fontSize: '0.75rem',
                 letterSpacing: '0.14em',
                 color: 'rgba(255,255,255,0.65)',
                 background: 'rgba(255,255,255,0.12)',
@@ -133,7 +133,7 @@ export default function AboutSection() {
                   </div>
                   <div
                     className="font-body mt-1"
-                    style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.55)' }}
+                    style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.8)' }}
                   >
                     {s.label}
                   </div>
@@ -152,7 +152,7 @@ export default function AboutSection() {
                 href="/за-нас/"
                 className="inline-flex items-center gap-2 font-body font-semibold text-white transition-all hover:-translate-y-0.5"
                 style={{
-                  background: '#8B6F47',
+                  background: '#785E3A',
                   borderRadius: 12,
                   padding: '11px 22px',
                   fontSize: '0.88rem',

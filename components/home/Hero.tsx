@@ -58,6 +58,9 @@ export default function Hero() {
         flexDirection: 'column',
         flex: 1,
         minHeight: '100svh',
+        width: '100%',
+        maxWidth: 'var(--container-max)',
+        margin: '0 auto',
         padding: '0 1.25rem',
       }}>
 
@@ -79,7 +82,7 @@ export default function Hero() {
             border: '1px solid rgba(255,255,255,0.22)',
             borderRadius: '100px',
             padding: '6px 14px',
-            fontSize: '0.66rem',
+            fontSize: '0.75rem',
             fontWeight: 700,
             color: 'white',
             letterSpacing: '0.09em',
@@ -89,7 +92,7 @@ export default function Hero() {
             fontFamily: 'var(--font-body)',
           }}
         >
-          <span style={{ fontSize: '0.75rem' }}>🔨</span> Семейна мебелна работилница
+          Семейна мебелна работилница
         </motion.div>
 
         {/* H1 — bold, NOT italic */}
@@ -175,8 +178,8 @@ export default function Hero() {
               <span style={{
                 display: 'block',
                 fontFamily: 'var(--font-body)',
-                fontSize: '0.67rem',
-                color: 'rgba(255,255,255,0.55)',
+                fontSize: '0.8rem',
+                color: 'rgba(255,255,255,0.8)',
                 marginTop: '4px',
               }}>{s.l}</span>
               {i < 2 && (
@@ -220,7 +223,7 @@ export default function Hero() {
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              background: '#8B6F47',
+              background: '#785E3A',
               color: 'white',
               borderRadius: '100px',
               padding: '14px 28px',

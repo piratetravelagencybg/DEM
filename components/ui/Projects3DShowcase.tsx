@@ -51,7 +51,7 @@ export default function Projects3DShowcase() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute top-3 left-3">
-                  <span className="inline-flex items-center gap-1.5 font-body font-medium text-xs px-3 py-1.5 rounded-full" style={{ background: 'rgba(255,255,255,0.95)', color: '#8B6F47' }}>
+                  <span className="inline-flex items-center gap-1.5 font-body font-medium text-xs px-3 py-1.5 rounded-full" style={{ background: 'rgba(255,255,255,0.95)', color: '#785E3A' }}>
                     <Eye size={13} />
                     3D визуализация
                   </span>
@@ -59,7 +59,7 @@ export default function Projects3DShowcase() {
               </div>
               <div className="p-6">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="font-body text-xs font-medium uppercase tracking-wider" style={{ color: '#8B6F47' }}>
+                  <span className="font-body text-xs font-medium uppercase tracking-wider" style={{ color: '#785E3A' }}>
                     {project.category}
                   </span>
                 </div>
@@ -69,7 +69,7 @@ export default function Projects3DShowcase() {
                 <p className="font-body text-warm-gray leading-relaxed mb-4" style={{ fontSize: '0.9rem' }}>
                   {project.description}
                 </p>
-                <div className="flex items-center gap-2 font-body font-medium text-sm group-hover:gap-3 transition-all" style={{ color: '#8B6F47' }}>
+                <div className="flex items-center gap-2 font-body font-medium text-sm group-hover:gap-3 transition-all" style={{ color: '#785E3A' }}>
                   Виж проекта
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </div>
@@ -83,7 +83,7 @@ export default function Projects3DShowcase() {
           <Link
             href="/3d-проекти/"
             className="inline-flex items-center gap-2 font-body font-semibold hover:gap-3 transition-all"
-            style={{ color: '#8B6F47', fontSize: '1rem' }}
+            style={{ color: '#785E3A', fontSize: '1rem' }}
           >
             Виж всички 3D проекти
             <ArrowRight size={18} />

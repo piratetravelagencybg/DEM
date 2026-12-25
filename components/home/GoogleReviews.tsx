@@ -103,7 +103,7 @@ function ReviewCard({ review }: { review: Review }) {
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
           aria-controls={textId}
-          aria-label={expanded ? `Скрий отзива на ${review.name}` : `Прочети целия отзив на ${review.name}`}
+          aria-label={expanded ? `Скрий отзива на ${review.name}` : `Прочети още от отзива на ${review.name}`}
           className="mt-3 self-start font-body text-sm font-semibold underline underline-offset-2 hover:no-underline"
           style={{ color: '#6B5235' }}
         >
@@ -159,7 +159,7 @@ export default function GoogleReviews({ compact = false }: GoogleReviewsProps) {
               href={GOOGLE_BUSINESS_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Виж всички отзиви в Google (отваря се в нов прозорец)"
+              aria-label="Виж всички в Google – отзиви (отваря се в нов прозорец)"
               className="inline-flex h-10 items-center gap-2 rounded-full px-4 font-body text-sm font-semibold whitespace-nowrap transition-colors hover:bg-cream"
               style={{ border: '1px solid #B9A88F', color: '#4A3824' }}
             >

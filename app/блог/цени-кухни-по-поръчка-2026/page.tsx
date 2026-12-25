@@ -75,9 +75,9 @@ export default function KitchenPrices2026Page() {
       <article className="section-py" style={{ backgroundColor: 'var(--color-warm-white)', paddingTop: '7rem' }}>
         <div className="container-main max-w-3xl">
           <nav className="flex flex-wrap items-center gap-2 font-body mb-8" style={{ fontSize: '0.78rem', color: '#9B9490' }}>
-            <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+            <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
             <span>/</span>
-            <Link href="/блог/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Блог</Link>
+            <Link href="/блог/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Блог</Link>
             <span>/</span>
             <span style={{ color: '#3C2A18', fontWeight: 500 }}>Цени 2026</span>
           </nav>

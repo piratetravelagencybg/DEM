@@ -93,7 +93,7 @@ function NavDropdown({
         <ChevronDown size={14} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
         <span
           className="absolute -bottom-0.5 left-0 w-0 h-0.5 transition-all duration-200 group-hover:w-full"
-          style={{ background: scrolled ? '#8B6F47' : 'white' }}
+          style={{ background: scrolled ? '#785E3A' : 'white' }}
         />
       </Link>
 
@@ -160,7 +160,7 @@ export default function Header() {
       {link.label}
       <span
         className="absolute -bottom-0.5 left-0 w-0 h-0.5 transition-all duration-200 group-hover:w-full"
-        style={{ background: scrolled ? '#8B6F47' : 'white' }}
+        style={{ background: scrolled ? '#785E3A' : 'white' }}
       />
     </Link>
   )
@@ -232,7 +232,7 @@ export default function Header() {
                 style={{ color: linkColor }}
                 aria-label={`Обадете се на ${SITE_CONFIG.phone}`}
               >
-                <Phone size={16} style={{ color: scrolled ? '#8B6F47' : 'rgba(255,255,255,0.7)' }} aria-hidden="true" />
+                <Phone size={16} style={{ color: scrolled ? '#785E3A' : 'rgba(255,255,255,0.7)' }} aria-hidden="true" />
                 <span className="hidden xl:inline">{SITE_CONFIG.phone}</span>
               </a>
               <Link
@@ -251,8 +251,8 @@ export default function Header() {
                 href="/контакти/"
                 className={`hidden lg:inline-flex ${pillButton} text-white`}
                 style={{
-                  background: '#8B6F47',
-                  border: '1px solid #8B6F47',
+                  background: '#785E3A',
+                  border: '1px solid #785E3A',
                   boxShadow: '0 4px 16px rgba(139,111,71,0.35)',
                 }}
               >

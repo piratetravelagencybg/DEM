@@ -46,7 +46,7 @@ export default function ProjectCards({
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
             {projectImageBadge(project) && (
-              <span className="absolute left-3 top-3 z-10 rounded-full bg-charcoal/80 px-3 py-1 font-body text-[0.65rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+              <span className="absolute left-3 top-3 z-10 rounded-full bg-charcoal/80 px-3 py-1 font-body text-[0.75rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
                 {projectImageBadge(project)}
               </span>
             )}

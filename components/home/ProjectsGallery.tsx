@@ -109,7 +109,7 @@ export default function ProjectsGallery() {
                 sizes="(max-width: 767px) 260px, 370px"
               />
               {projectImageBadge(project) && (
-                <span className="absolute left-3 top-3 z-10 rounded-full bg-charcoal/80 px-3 py-1 font-body text-[0.65rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm md:left-4 md:top-4 md:py-1.5 md:text-[0.68rem]">
+                <span className="absolute left-3 top-3 z-10 rounded-full bg-charcoal/80 px-3 py-1 font-body text-[0.75rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm md:left-4 md:top-4 md:py-1.5 md:text-[0.75rem]">
                   {projectImageBadge(project)}
                 </span>
               )}

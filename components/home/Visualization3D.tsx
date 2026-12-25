@@ -62,7 +62,7 @@ export default function Visualization3D() {
             }}
           />
           {visualizationDisclosure && (
-            <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md md:bottom-4 md:left-auto md:right-4">
+            <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md md:bottom-4 md:left-auto md:right-4">
               {visualizationDisclosure}
             </span>
           )}
@@ -84,8 +84,8 @@ export default function Visualization3D() {
                 className="flex items-start gap-3"
               >
                 <span
-                  className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full font-body text-[0.6rem] font-bold text-white"
-                  style={{ background: '#8B6F47' }}
+                  className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full font-body text-[0.75rem] font-bold text-white"
+                  style={{ background: '#785E3A' }}
                 >
                   ✓
                 </span>

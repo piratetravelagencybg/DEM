@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
       <div className="container-main max-w-3xl">
 
         <nav className="flex items-center gap-2 font-body mb-8" style={{ fontSize: '0.85rem', color: '#9B9490' }}>
-          <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+          <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
           <span>/</span>
           <span style={{ color: '#5A5450' }}>Политика за поверителност</span>
         </nav>

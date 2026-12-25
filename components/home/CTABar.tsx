@@ -46,13 +46,13 @@ export default function CTABar() {
                 flexShrink: 0,
               }}
             >
-              <Phone size={15} style={{ color: '#8B6F47' }} />
+              <Phone size={15} style={{ color: '#785E3A' }} />
             </div>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '0.76rem', color: '#2C2C2C', lineHeight: 1.15, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
                 0876 081 199
               </div>
-              <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.56rem', color: '#8B7E76', marginTop: 2 }}>
+              <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.7rem', color: '#5A5450', marginTop: 2 }}>
                 Позвъни директно
               </div>
             </div>
@@ -90,11 +90,11 @@ export default function CTABar() {
                 <Phone size={22} className="text-white" />
               </div>
               <div className="text-center sm:text-left">
-                <p className="font-body text-sm mb-1" style={{ color: 'rgba(250,250,247,0.55)' }}>Обадете се ни</p>
-                <a href="tel:+359876081199" className="font-display text-white text-3xl font-semibold hover:text-walnut transition-colors">
+                <p className="font-body text-sm mb-1" style={{ color: 'rgba(250,250,247,0.75)' }}>Обадете се ни</p>
+                <a href="tel:+359876081199" className="font-display text-white text-3xl font-semibold hover:text-sand transition-colors">
                   0876 081 199
                 </a>
-                <p className="font-body text-xs mt-1" style={{ color: 'rgba(250,250,247,0.45)' }}>Пон – Пет. 10:00 – 18:00</p>
+                <p className="font-body text-xs mt-1" style={{ color: 'rgba(250,250,247,0.72)' }}>Пон – Пет. 10:00 – 18:00</p>
               </div>
             </div>
             <div className="flex flex-col items-center md:items-end gap-3">
@@ -104,7 +104,7 @@ export default function CTABar() {
               >
                 Заявка за консултация →
               </Link>
-              <div className="flex items-center gap-2 font-body text-xs" style={{ color: 'rgba(250,250,247,0.45)' }}>
+              <div className="flex items-center gap-2 font-body text-xs" style={{ color: 'rgba(250,250,247,0.72)' }}>
                 <Shield size={13} />
                 Изпратете снимки и размери
               </div>

@@ -208,9 +208,9 @@ export default function SofiaKitchensPage() {
 
         <div className="container-main relative">
           <nav className="flex flex-wrap items-center gap-2 font-body mb-8" style={{ fontSize: '0.78rem', color: '#9B9490' }}>
-            <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+            <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
             <span>/</span>
-            <Link href="/софия/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Мебели София</Link>
+            <Link href="/софия/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Мебели София</Link>
             <span>/</span>
             <span style={{ color: '#3C2A18', fontWeight: 500 }}>Кухни по поръчка</span>
           </nav>
@@ -248,7 +248,7 @@ export default function SofiaKitchensPage() {
                       border: '1px solid rgba(139,111,71,0.13)',
                     }}
                   >
-                    <CheckCircle size={15} style={{ color: '#8B6F47', flexShrink: 0 }} aria-hidden="true" />
+                    <CheckCircle size={15} style={{ color: '#785E3A', flexShrink: 0 }} aria-hidden="true" />
                     <span className="font-body text-charcoal" style={{ fontSize: '0.88rem', fontWeight: 500 }}>{fact}</span>
                   </li>
                 ))}

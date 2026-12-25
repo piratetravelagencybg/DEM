@@ -76,9 +76,9 @@ function FeaturedCard({ s }: { s: (typeof services)[0] }) {
           <span
             className="font-body font-bold text-white uppercase"
             style={{
-              fontSize: '0.58rem',
+              fontSize: '0.75rem',
               letterSpacing: '0.12em',
-              background: '#8B6F47',
+              background: '#785E3A',
               padding: '4px 12px',
               borderRadius: 100,
             }}
@@ -89,7 +89,7 @@ function FeaturedCard({ s }: { s: (typeof services)[0] }) {
       )}
 
       {s.image.includes('/stock/') && (
-        <span className="absolute right-4 top-4 z-10 rounded-full bg-black/55 px-2.5 py-1 font-body text-[0.55rem] font-semibold text-white backdrop-blur-md">
+        <span className="absolute right-4 top-4 z-10 rounded-full bg-black/55 px-2.5 py-1 font-body text-[0.75rem] font-semibold text-white backdrop-blur-md">
           Илюстративна снимка
         </span>
       )}
@@ -128,7 +128,7 @@ function SmallCard({ s }: { s: (typeof services)[0] }) {
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         sizes="(max-width: 768px) 50vw, 33vw"
       />
-      <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-black/55 px-2 py-1 font-body text-[0.5rem] font-semibold text-white backdrop-blur-md">
+      <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-black/55 px-2 py-1 font-body text-[0.75rem] font-semibold text-white backdrop-blur-md">
         {s.image.includes('/stock/') ? 'Илюстративно' : 'Визуализация'}
       </span>
       {/* Bottom gradient */}

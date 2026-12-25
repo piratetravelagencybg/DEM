@@ -96,7 +96,7 @@ export default function CatalogClient({ products, activeCategory, activeType, so
         className="relative overflow-hidden pb-5 pt-[4.85rem] md:pb-10 md:pt-[7rem]"
         style={{ background: 'linear-gradient(145deg, #F7F3EC 0%, #EEE4D6 58%, #E4D4BD 100%)' }}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#8B6F47]/10 blur-[70px] md:h-[350px] md:w-[350px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#785E3A]/10 blur-[70px] md:h-[350px] md:w-[350px]" />
         <div className="container-main relative">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-[760px]">
@@ -159,9 +159,9 @@ export default function CatalogClient({ products, activeCategory, activeType, so
                   href={buildCatalogHref({ category: activeCategory, type: type.id, sort: sortBy, page: 1 })}
                   className="flex flex-shrink-0 items-center rounded-full border px-3 py-1.5 font-body text-[0.7rem] font-semibold leading-none transition-colors"
                   style={{
-                    background: active ? '#8B6F47' : '#FFFFFF',
+                    background: active ? '#785E3A' : '#FFFFFF',
                     color: active ? '#FFFFFF' : '#5A5450',
-                    borderColor: active ? '#8B6F47' : '#E5DACE',
+                    borderColor: active ? '#785E3A' : '#E5DACE',
                   }}
                 >
                   {type.label}
@@ -192,7 +192,7 @@ export default function CatalogClient({ products, activeCategory, activeType, so
                       rel={option.id !== 'default' ? 'nofollow' : undefined}
                       href={buildCatalogHref({ category: activeCategory, type: activeType, sort: option.id, page: 1 })}
                       className="flex items-center justify-between rounded-xl px-3 py-2.5 font-body text-[0.78rem] font-medium transition-colors hover:bg-[#F7F2EB]"
-                      style={{ color: selected ? '#8B6F47' : '#4E4843', background: selected ? '#F5EFE7' : undefined }}
+                      style={{ color: selected ? '#785E3A' : '#4E4843', background: selected ? '#F5EFE7' : undefined }}
                     >
                       {option.label}
                       {selected && <Check size={14} />}
@@ -214,7 +214,7 @@ export default function CatalogClient({ products, activeCategory, activeType, so
                   rel={sortBy !== 'default' ? 'nofollow' : undefined}
                   href={buildCatalogHref({ category: category.id, type: activeType, sort: sortBy, page: 1 })}
                   className="flex-shrink-0 rounded-full px-3.5 py-1.5 font-body text-[0.8rem] font-medium transition-all duration-200"
-                  style={{ background: active ? '#8B6F47' : 'transparent', color: active ? '#FFFFFF' : '#5A5450', border: `1px solid ${active ? '#8B6F47' : '#DDD4C8'}`, boxShadow: active ? '0 3px 10px rgba(139,111,71,0.22)' : 'none' }}
+                  style={{ background: active ? '#785E3A' : 'transparent', color: active ? '#FFFFFF' : '#5A5450', border: `1px solid ${active ? '#785E3A' : '#DDD4C8'}`, boxShadow: active ? '0 3px 10px rgba(139,111,71,0.22)' : 'none' }}
                 >
                   {category.label}
                   {category.id !== 'all' && <span className="ml-1 text-[0.7rem] opacity-65">{categoryCounts[category.id] ?? 0}</span>}
@@ -231,7 +231,7 @@ export default function CatalogClient({ products, activeCategory, activeType, so
                   rel={option.id !== 'default' ? 'nofollow' : undefined}
                   href={buildCatalogHref({ category: activeCategory, type: activeType, sort: option.id, page: 1 })}
                   className="whitespace-nowrap rounded-full px-3 py-1.5 font-body text-[0.8rem] font-medium transition-all duration-200"
-                  style={{ background: selected ? '#F8F3EB' : '#FFFFFF', color: selected ? '#8B6F47' : '#5A5450', border: `1px solid ${selected ? '#8B6F47' : '#DDD4C8'}` }}
+                  style={{ background: selected ? '#F8F3EB' : '#FFFFFF', color: selected ? '#785E3A' : '#5A5450', border: `1px solid ${selected ? '#785E3A' : '#DDD4C8'}` }}
                 >
                   {option.label}
                 </Link>

@@ -11,7 +11,7 @@ const config: Config = {
       colors: {
         cream: '#F5F0E8',
         'warm-white': '#FAFAF7',
-        walnut: '#8B6F47',
+        walnut: '#785E3A',
         'walnut-dark': '#6B5235',
         charcoal: '#2C2C2C',
         'warm-gray': '#6B6560',

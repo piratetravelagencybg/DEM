@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import { Cormorant_Garamond, Sofia_Sans } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -15,9 +15,9 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 })
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// DM Sans няма кирилица и българският текст падаше на Arial.
+const sofiaSans = Sofia_Sans({
+  subsets: ['latin', 'cyrillic'],
   variable: '--font-body',
   display: 'swap',
 })
@@ -70,7 +70,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bg" className={`${cormorant.variable} ${dmSans.variable}`}>
+    <html lang="bg" className={`${cormorant.variable} ${sofiaSans.variable}`}>
       <body className="font-body bg-warm-white text-charcoal">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-walnut focus:text-white focus:rounded">
           Прескочи към съдържанието

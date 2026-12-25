@@ -38,7 +38,7 @@ export default function KitchenCalculator() {
             step={0.5}
             value={meters}
             onChange={(event) => setMeters(Number(event.target.value))}
-            className="mt-3 w-full accent-[#8B6F47]"
+            className="mt-3 w-full accent-[#785E3A]"
           />
           <p className="font-body text-xs text-warm-gray mt-1">Сборът от дължините на всички стени с шкафове, в линейни метри.</p>
         </div>
@@ -51,9 +51,9 @@ export default function KitchenCalculator() {
                 key={item.id}
                 className="cursor-pointer rounded-xl px-4 py-3 text-center font-body text-sm font-medium transition-colors"
                 style={{
-                  border: `1px solid ${item.id === shapeId ? '#8B6F47' : '#E7DDCF'}`,
+                  border: `1px solid ${item.id === shapeId ? '#785E3A' : '#E7DDCF'}`,
                   background: item.id === shapeId ? 'rgba(139,111,71,0.08)' : 'white',
-                  color: item.id === shapeId ? '#8B6F47' : '#2C2C2C',
+                  color: item.id === shapeId ? '#785E3A' : '#2C2C2C',
                 }}
               >
                 <input type="radio" name="shape" value={item.id} checked={item.id === shapeId} onChange={() => setShapeId(item.id)} className="sr-only" />
@@ -71,9 +71,9 @@ export default function KitchenCalculator() {
                 key={item.id}
                 className="cursor-pointer rounded-xl px-4 py-3 text-center font-body text-sm font-medium transition-colors"
                 style={{
-                  border: `1px solid ${item.id === materialId ? '#8B6F47' : '#E7DDCF'}`,
+                  border: `1px solid ${item.id === materialId ? '#785E3A' : '#E7DDCF'}`,
                   background: item.id === materialId ? 'rgba(139,111,71,0.08)' : 'white',
-                  color: item.id === materialId ? '#8B6F47' : '#2C2C2C',
+                  color: item.id === materialId ? '#785E3A' : '#2C2C2C',
                 }}
               >
                 <input type="radio" name="material" value={item.id} checked={item.id === materialId} onChange={() => setMaterialId(item.id)} className="sr-only" />

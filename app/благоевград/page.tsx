@@ -210,7 +210,7 @@ export default function BlagoevgradPage() {
 
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 font-body mb-8" style={{ fontSize: '0.78rem', color: '#9B9490' }}>
-            <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+            <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
             <span>/</span>
             <span style={{ color: '#3C2A18', fontWeight: 500 }}>Мебели Благоевград</span>
           </nav>
@@ -243,7 +243,7 @@ export default function BlagoevgradPage() {
                       background: 'rgba(139,111,71,0.13)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                     }}>
-                      <CheckCircle size={13} style={{ color: '#8B6F47' }} />
+                      <CheckCircle size={13} style={{ color: '#785E3A' }} />
                     </div>
                     <span className="font-body text-charcoal" style={{ fontSize: '0.88rem', fontWeight: 500 }}>{f}</span>
                   </div>
@@ -264,7 +264,7 @@ export default function BlagoevgradPage() {
                       padding: '10px 8px', borderRadius: 12, fontSize: '0.82rem',
                       background: 'rgba(255,255,255,0.72)',
                       border: '1px solid rgba(139,111,71,0.15)',
-                      color: '#8B6F47',
+                      color: '#785E3A',
                     }}
                   >
                     {s.label}
@@ -391,7 +391,7 @@ export default function BlagoevgradPage() {
                 style={{
                   padding: '10px 20px', borderRadius: 100, fontSize: '0.88rem',
                   border: '1px solid rgba(139,111,71,0.25)',
-                  color: '#8B6F47',
+                  color: '#785E3A',
                   background: 'rgba(139,111,71,0.05)',
                 }}
               >

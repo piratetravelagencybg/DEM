@@ -66,7 +66,7 @@ export default function Footer() {
     <footer style={{ backgroundColor: '#1A1714' }} className="text-white/70 pb-20 md:pb-0">
 
       {/* Walnut top accent */}
-      <div style={{ height: 3, background: 'linear-gradient(90deg, transparent, #8B6F47 30%, #C4A882 50%, #8B6F47 70%, transparent)' }} />
+      <div style={{ height: 3, background: 'linear-gradient(90deg, transparent, #785E3A 30%, #C4A882 50%, #785E3A 70%, transparent)' }} />
 
       <div className="container-main py-14 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
@@ -77,11 +77,11 @@ export default function Footer() {
               <FooterLogo />
               <div>
                 <div className="font-display font-semibold text-white text-lg leading-tight">ДомЕксперт</div>
-                <div className="font-body text-[0.62rem] tracking-widest uppercase" style={{ color: '#8B6F47' }}>Мебел</div>
+                <div className="font-body text-[0.62rem] tracking-widest uppercase" style={{ color: '#C4A882' }}>Мебел</div>
               </div>
             </Link>
 
-            <p className="font-body leading-relaxed mb-6" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.45)' }}>
+            <p className="font-body leading-relaxed mb-6" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.74)' }}>
               Семейна фирма за мебели по поръчка в Благоевград и София. Проектираме, изработваме и монтираме с грижа за всеки детайл.
             </p>
 
@@ -97,7 +97,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   className="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 hover:border-walnut hover:text-sand"
-                  style={{ border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.5)' }}
+                  style={{ border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.74)' }}
                 >
                   <Icon size={15} />
                 </a>
@@ -116,7 +116,7 @@ export default function Footer() {
                   <Link
                     href={s.href}
                     className="font-body transition-colors duration-200 hover:text-sand"
-                    style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.45)' }}
+                    style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.74)' }}
                   >
                     {s.label}
                   </Link>
@@ -136,7 +136,7 @@ export default function Footer() {
                   <Link
                     href={c.href}
                     className="font-body transition-colors duration-200 hover:text-sand"
-                    style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.45)' }}
+                    style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.74)' }}
                   >
                     {c.label}
                   </Link>
@@ -152,7 +152,7 @@ export default function Footer() {
                   <Link
                     href={l.href}
                     className="font-body transition-colors duration-200 hover:text-sand"
-                    style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.45)' }}
+                    style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.74)' }}
                   >
                     {l.label}
                   </Link>
@@ -168,37 +168,37 @@ export default function Footer() {
             </h3>
             <ul className="space-y-4 mb-7">
               <li className="flex items-start gap-3">
-                <Phone size={15} className="text-walnut flex-shrink-0 mt-0.5" />
-                <a href="tel:+359876081199" className="font-body hover:text-sand transition-colors" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.45)' }}>
+                <Phone size={15} className="text-sand flex-shrink-0 mt-0.5" />
+                <a href="tel:+359876081199" className="font-body hover:text-sand transition-colors" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.74)' }}>
                   0876 081 199
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={15} className="text-walnut flex-shrink-0 mt-0.5" />
-                <a href="mailto:domexpertmebel@gmail.com" className="font-body hover:text-sand transition-colors break-all" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.45)' }}>
+                <Mail size={15} className="text-sand flex-shrink-0 mt-0.5" />
+                <a href="mailto:domexpertmebel@gmail.com" className="font-body hover:text-sand transition-colors break-all" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.74)' }}>
                   domexpertmebel@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={15} className="text-walnut flex-shrink-0 mt-0.5" />
+                <MapPin size={15} className="text-sand flex-shrink-0 mt-0.5" />
                 <Link
                   href="/контакти/"
                   className="font-body hover:text-sand transition-colors"
-                  style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.45)' }}
+                  style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.74)' }}
                 >
                   ул. Стамболийски 52, 2700 Благоевград
                 </Link>
               </li>
               <li className="flex items-start gap-3">
-                <Clock size={15} className="text-walnut flex-shrink-0 mt-0.5" />
-                <span className="font-body" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.45)' }}>Пон–Пет: 10:00–18:00</span>
+                <Clock size={15} className="text-sand flex-shrink-0 mt-0.5" />
+                <span className="font-body" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.74)' }}>Пон–Пет: 10:00–18:00</span>
               </li>
             </ul>
 
             <Link
               href="/контакти/"
               className="inline-flex items-center gap-2 font-body font-semibold text-white rounded-full px-5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-              style={{ background: '#8B6F47', fontSize: '0.85rem', boxShadow: '0 4px 16px rgba(139,111,71,0.35)' }}
+              style={{ background: '#785E3A', fontSize: '0.85rem', boxShadow: '0 4px 16px rgba(139,111,71,0.35)' }}
             >
               Заяви консултация →
             </Link>
@@ -209,13 +209,13 @@ export default function Footer() {
       {/* Bottom bar */}
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
         <div className="container-main py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="font-body" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.28)' }}>
+          <span className="font-body" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.62)' }}>
             © {new Date().getFullYear()} ДомЕксперт Мебел. Всички права запазени.
           </span>
           <Link
             href="/политика-за-поверителност/"
-            className="font-body hover:text-walnut transition-colors"
-            style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.28)' }}
+            className="font-body hover:text-sand transition-colors"
+            style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.62)' }}
           >
             Политика за поверителност
           </Link>

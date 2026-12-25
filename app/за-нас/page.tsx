@@ -88,7 +88,7 @@ export default function AboutPage() {
               className="font-body"
               style={{
                 position: 'absolute', zIndex: 20, top: '5.5rem', right: 'max(1.25rem, calc((100vw - 1120px) / 2))',
-                borderRadius: 100, padding: '6px 12px', fontSize: '0.65rem',
+                borderRadius: 100, padding: '6px 12px', fontSize: '0.75rem',
                 color: 'white', background: 'rgba(0,0,0,0.58)', backdropFilter: 'blur(8px)',
               }}
             >
@@ -102,7 +102,7 @@ export default function AboutPage() {
             padding: '5.5rem max(1.25rem, calc((100vw - 1120px) / 2)) 4rem',
           }}>
             <nav aria-label="Навигационна следа">
-              <ol className="flex items-center gap-2 font-body" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.5)' }}>
+              <ol className="flex items-center gap-2 font-body" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.75)' }}>
                 <li><Link href="/" style={{ color: 'rgba(255,255,255,0.65)' }} className="hover:underline underline-offset-2">Начало</Link></li>
                 <li>/</li>
                 <li aria-current="page">За нас</li>
@@ -110,7 +110,7 @@ export default function AboutPage() {
             </nav>
             <div>
               <span className="font-body font-semibold" style={{
-                display: 'inline-block', fontSize: '0.62rem', letterSpacing: '0.16em', textTransform: 'uppercase',
+                display: 'inline-block', fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase',
                 color: '#C4A882', background: 'rgba(196,168,130,0.12)', border: '1px solid rgba(196,168,130,0.25)',
                 borderRadius: 100, padding: '5px 14px', marginBottom: 20,
               }}>
@@ -131,7 +131,7 @@ export default function AboutPage() {
               <div className="flex flex-wrap gap-3">
                 <Link href="/контакти/"
                   className="inline-flex items-center gap-2 font-body font-semibold text-white rounded-full transition-all hover:-translate-y-0.5"
-                  style={{ background: '#8B6F47', fontSize: '0.9rem', padding: '12px 26px', boxShadow: '0 6px 28px rgba(139,111,71,0.55)' }}
+                  style={{ background: '#785E3A', fontSize: '0.9rem', padding: '12px 26px', boxShadow: '0 6px 28px rgba(139,111,71,0.55)' }}
                 >
                   Заявете консултация →
                 </Link>
@@ -186,7 +186,7 @@ export default function AboutPage() {
                 <ul className="space-y-2.5 mt-6">
                   {facts.map((fact) => (
                     <li key={fact} className="flex items-start gap-3 font-body" style={{ fontSize: '0.95rem', color: '#3C3830' }}>
-                      <CheckCircle2 size={15} style={{ color: '#8B6F47', flexShrink: 0, marginTop: 3 }} />
+                      <CheckCircle2 size={15} style={{ color: '#785E3A', flexShrink: 0, marginTop: 3 }} />
                       {fact}
                     </li>
                   ))}
@@ -211,7 +211,7 @@ export default function AboutPage() {
                     href={storyImageCredit.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md transition-colors hover:bg-black/75"
+                    className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md transition-colors hover:bg-black/75"
                   >
                     Илюстративна снимка: {storyImageCredit.label}
                   </a>
@@ -220,7 +220,7 @@ export default function AboutPage() {
                   <p className="font-body font-semibold text-white" style={{ fontSize: '0.85rem' }}>
                     Материали според проекта и бюджета
                   </p>
-                  <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.5)', marginTop: 4 }}>
+                  <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.75)', marginTop: 4 }}>
                     Конкретните декори и механизми се уточняват индивидуално.
                   </p>
                 </div>
@@ -279,7 +279,7 @@ export default function AboutPage() {
                     background: i === 0 ? 'rgba(196,168,130,0.14)' : 'rgba(139,111,71,0.1)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14,
                   }}>
-                    <Icon size={18} style={{ color: i === 0 ? '#C4A882' : '#8B6F47' }} />
+                    <Icon size={18} style={{ color: i === 0 ? '#C4A882' : '#785E3A' }} />
                   </div>
                   <h3 className="font-display font-semibold mb-2"
                     style={{ fontSize: '1rem', lineHeight: 1.25, color: i === 0 ? 'white' : '#2C2520' }}>
@@ -306,7 +306,7 @@ export default function AboutPage() {
               {/* Left */}
               <div>
                 <span className="font-body font-semibold" style={{
-                  display: 'inline-block', fontSize: '0.62rem', letterSpacing: '0.16em', textTransform: 'uppercase',
+                  display: 'inline-block', fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase',
                   color: '#C4A882', background: 'rgba(196,168,130,0.1)', border: '1px solid rgba(196,168,130,0.2)',
                   borderRadius: 100, padding: '5px 14px', marginBottom: 20,
                 }}>
@@ -367,7 +367,7 @@ export default function AboutPage() {
                     href={processImageCredit.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md transition-colors hover:bg-black/75"
+                    className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md transition-colors hover:bg-black/75"
                   >
                     Илюстративна снимка: {processImageCredit.label}
                   </a>
@@ -395,7 +395,7 @@ export default function AboutPage() {
                 <Image src={wardrobeVisualization} alt="Гардероб с вътрешно осветление"
                   fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
                 {getImageDisclosure(wardrobeVisualization) && (
-                  <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md">
                     {getImageDisclosure(wardrobeVisualization)}
                   </span>
                 )}
@@ -404,7 +404,7 @@ export default function AboutPage() {
                 <Image src={livingVisualization} alt="Отворена дневна зона"
                   fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
                 {getImageDisclosure(livingVisualization) && (
-                  <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md">
                     {getImageDisclosure(livingVisualization)}
                   </span>
                 )}
@@ -413,7 +413,7 @@ export default function AboutPage() {
             <div className="text-center mt-7">
               <Link href="/проекти/"
                 className="inline-flex items-center gap-2 font-body font-semibold text-white rounded-full transition-all hover:-translate-y-0.5"
-                style={{ background: '#8B6F47', fontSize: '0.88rem', padding: '12px 28px', boxShadow: '0 6px 24px rgba(139,111,71,0.4)' }}
+                style={{ background: '#785E3A', fontSize: '0.88rem', padding: '12px 28px', boxShadow: '0 6px 24px rgba(139,111,71,0.4)' }}
               >
                 Виж всички проекти →
               </Link>
@@ -440,21 +440,21 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/контакти/"
                 className="inline-flex items-center gap-2 font-body font-semibold text-white rounded-full transition-all hover:-translate-y-0.5"
-                style={{ background: '#8B6F47', fontSize: '0.9rem', padding: '13px 30px', boxShadow: '0 6px 24px rgba(139,111,71,0.45)' }}
+                style={{ background: '#785E3A', fontSize: '0.9rem', padding: '13px 30px', boxShadow: '0 6px 24px rgba(139,111,71,0.45)' }}
               >
                 Заявете консултация →
               </Link>
               <a href="tel:+359876081199"
                 className="inline-flex items-center gap-2 font-body font-semibold rounded-full transition-all hover:-translate-y-0.5"
-                style={{ border: '1.5px solid rgba(139,111,71,0.3)', color: '#8B6F47', fontSize: '0.9rem', padding: '13px 30px', background: 'white' }}
+                style={{ border: '1.5px solid rgba(139,111,71,0.3)', color: '#785E3A', fontSize: '0.9rem', padding: '13px 30px', background: 'white' }}
               >
                 📞 0876 081 199
               </a>
             </div>
             <p className="font-body mt-8" style={{ fontSize: '0.78rem', color: '#B0A8A0' }}>
-              <Link href="/услуги/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Нашите услуги</Link>
+              <Link href="/услуги/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Нашите услуги</Link>
               {' · '}
-              <Link href="/проекти/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Завършени проекти</Link>
+              <Link href="/проекти/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Завършени проекти</Link>
             </p>
           </div>
         </section>

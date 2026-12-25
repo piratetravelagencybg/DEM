@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useId, useState, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -79,6 +79,7 @@ export default function QuoteForm({
   const [photos, setPhotos] = useState<File[]>([])
   const [photoError, setPhotoError] = useState<string>('')
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const formId = useId()
 
   const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -227,9 +228,10 @@ export default function QuoteForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-charcoal mb-1.5">Вашето Име *</label>
+          <label htmlFor={`${formId}-name`} className="block text-sm font-medium text-charcoal mb-1.5">Вашето Име *</label>
           <input
             {...register('name')}
+            id={`${formId}-name`}
             placeholder="Иван Иванов"
             disabled={status === 'loading'}
             className="w-full px-4 py-3 border border-light-tan rounded-btn bg-white text-charcoal placeholder:text-warm-gray/60 focus:outline-none focus:border-walnut transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
@@ -237,9 +239,10 @@ export default function QuoteForm({
           {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
         </div>
         <div>
-          <label className="block text-sm font-medium text-charcoal mb-1.5">Телефон *</label>
+          <label htmlFor={`${formId}-phone`} className="block text-sm font-medium text-charcoal mb-1.5">Телефон *</label>
           <input
             {...register('phone')}
+            id={`${formId}-phone`}
             type="tel"
             placeholder="0876 081 199"
             disabled={status === 'loading'}
@@ -251,9 +254,10 @@ export default function QuoteForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-charcoal mb-1.5">Имейл</label>
+          <label htmlFor={`${formId}-email`} className="block text-sm font-medium text-charcoal mb-1.5">Имейл</label>
           <input
             {...register('email')}
+            id={`${formId}-email`}
             type="email"
             placeholder="ivan@example.com"
             disabled={status === 'loading'}
@@ -261,9 +265,10 @@ export default function QuoteForm({
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-charcoal mb-1.5">Град *</label>
+          <label htmlFor={`${formId}-city`} className="block text-sm font-medium text-charcoal mb-1.5">Град *</label>
           <select
             {...register('city')}
+            id={`${formId}-city`}
             defaultValue={defaultCity}
             disabled={status === 'loading'}
             className="w-full px-4 py-3 border border-light-tan rounded-btn bg-white text-charcoal focus:outline-none focus:border-walnut transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
@@ -278,9 +283,10 @@ export default function QuoteForm({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-charcoal mb-1.5">Какви мебели търсите *</label>
+        <label htmlFor={`${formId}-service`} className="block text-sm font-medium text-charcoal mb-1.5">Какви мебели търсите *</label>
         <select
           {...register('service')}
+          id={`${formId}-service`}
           disabled={status === 'loading'}
           className="w-full px-4 py-3 border border-light-tan rounded-btn bg-white text-charcoal focus:outline-none focus:border-walnut transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
         >
@@ -293,9 +299,10 @@ export default function QuoteForm({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-charcoal mb-1.5">Разкажете ни повече *</label>
+        <label htmlFor={`${formId}-message`} className="block text-sm font-medium text-charcoal mb-1.5">Разкажете ни повече *</label>
         <textarea
           {...register('message')}
+          id={`${formId}-message`}
           rows={4}
           placeholder="Опишете накратко вашия проект — размери, стил, материали..."
           disabled={status === 'loading'}
@@ -306,12 +313,13 @@ export default function QuoteForm({
 
       {/* Photos Upload */}
       <div>
-        <label className="block text-sm font-medium text-charcoal mb-1.5">
+        <label htmlFor={`${formId}-photos`} className="block text-sm font-medium text-charcoal mb-1.5">
           Снимки на помещението (по желание)
         </label>
         <div className="space-y-3">
           <input
             ref={fileInputRef}
+            id={`${formId}-photos`}
             type="file"
             accept="image/jpeg,image/png,image/webp,image/heic"
             multiple

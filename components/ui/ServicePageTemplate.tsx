@@ -109,9 +109,9 @@ export default function ServicePageTemplate({
 
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 font-body mb-10" style={{ fontSize: '0.78rem', color: '#9B9490' }}>
-            <Link href="/" className="hover:text-walnut transition-colors" style={{ color: '#8B6F47' }}>Начало</Link>
+            <Link href="/" className="hover:text-walnut transition-colors" style={{ color: '#785E3A' }}>Начало</Link>
             <span>/</span>
-            <Link href="/услуги/" className="hover:text-walnut transition-colors" style={{ color: '#8B6F47' }}>Услуги</Link>
+            <Link href="/услуги/" className="hover:text-walnut transition-colors" style={{ color: '#785E3A' }}>Услуги</Link>
             <span>/</span>
             <span style={{ color: '#3C2A18', fontWeight: 500 }}>{title}</span>
           </nav>
@@ -149,7 +149,7 @@ export default function ServicePageTemplate({
                       background: 'rgba(139,111,71,0.13)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                     }}>
-                      <CheckCircle size={13} style={{ color: '#8B6F47' }} />
+                      <CheckCircle size={13} style={{ color: '#785E3A' }} />
                     </div>
                     <span className="font-body text-charcoal" style={{ fontSize: '0.88rem', fontWeight: 500 }}>
                       {f}
@@ -225,7 +225,7 @@ export default function ServicePageTemplate({
                   boxShadow: '0 4px 20px rgba(0,0,0,0.12)',
                 }}>
                   <div className="flex items-center gap-0.5 mb-0.5">
-                    <span className="font-display font-bold" style={{ color: '#8B6F47', fontSize: '1rem' }}>{SITE_CONFIG.stats.experienceYears}+</span>
+                    <span className="font-display font-bold" style={{ color: '#785E3A', fontSize: '1rem' }}>{SITE_CONFIG.stats.experienceYears}+</span>
                   </div>
                   <div className="font-body font-semibold" style={{ fontSize: '0.72rem', color: '#3C2A18' }}>
                     години опит
@@ -238,12 +238,12 @@ export default function ServicePageTemplate({
                       href={heroCredit.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="absolute bottom-3 right-3 z-10 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md transition-colors hover:bg-black/75"
+                      className="absolute bottom-3 right-3 z-10 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md transition-colors hover:bg-black/75"
                     >
                       {heroDisclosure}
                     </a>
                   ) : (
-                    <span className="absolute bottom-3 right-3 z-10 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md">
+                    <span className="absolute bottom-3 right-3 z-10 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md">
                       {heroDisclosure}
                     </span>
                   )
@@ -252,7 +252,7 @@ export default function ServicePageTemplate({
                 {/* Stat badge */}
                 <div style={{
                   position: 'absolute', top: 16, right: 16, zIndex: 10,
-                  background: '#8B6F47',
+                  background: '#785E3A',
                   borderRadius: 16, padding: '14px 18px',
                   textAlign: 'center',
                   boxShadow: '0 8px 28px rgba(139,111,71,0.5)',
@@ -260,7 +260,7 @@ export default function ServicePageTemplate({
                   <div className="font-display font-bold text-white" style={{ fontSize: '1.6rem', lineHeight: 1 }}>
                     100+
                   </div>
-                  <div className="font-body text-white/75" style={{ fontSize: '0.62rem', marginTop: 3 }}>
+                  <div className="font-body text-white/75" style={{ fontSize: '0.75rem', marginTop: 3 }}>
                     проекта
                   </div>
                 </div>
@@ -307,12 +307,12 @@ export default function ServicePageTemplate({
                         href={credit.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md transition-colors hover:bg-black/75"
+                        className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md transition-colors hover:bg-black/75"
                       >
                         {disclosure}
                       </a>
                     ) : (
-                      <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.62rem] text-white backdrop-blur-md">
+                      <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 font-body text-[0.75rem] text-white backdrop-blur-md">
                         {disclosure}
                       </figcaption>
                     )

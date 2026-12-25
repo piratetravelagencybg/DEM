@@ -5,7 +5,7 @@
 :root {
   --color-cream: #F5F0E8;
   --color-warm-white: #FAFAF7;
-  --color-walnut: #8B6F47;
+  --color-walnut: #785E3A;
   --color-walnut-dark: #6B5235;
   --color-charcoal: #2C2C2C;
   --color-warm-gray: #5A5450;
@@ -14,7 +14,7 @@
   --color-success: #4A7C59;
 
   --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-body: 'Sofia Sans', sans-serif;
 
   --text-hero: clamp(2.5rem, 6vw, 4.5rem);
   --text-h1: clamp(2rem, 4vw, 3rem);
@@ -123,10 +123,10 @@
     gap: 7px;
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: #8B6F47;
+    color: #785E3A;
     background: rgba(139, 111, 71, 0.09);
     border: 1px solid rgba(139, 111, 71, 0.2);
     padding: 5px 13px 5px 9px;
@@ -139,7 +139,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #8B6F47;
+    background: #785E3A;
     flex-shrink: 0;
   }
 
@@ -150,7 +150,7 @@
     gap: 7px;
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     color: #C4A882;
@@ -173,7 +173,7 @@
   /* Section label (eyebrow text above headings) — legacy */
   .section-label {
     @apply block font-body font-semibold uppercase text-walnut;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     letter-spacing: 0.13em;
   }
 

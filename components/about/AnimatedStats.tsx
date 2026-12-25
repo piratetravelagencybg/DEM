@@ -49,7 +49,7 @@ export default function AnimatedStats() {
                 className="font-display font-bold"
                 style={{
                   fontSize: 'clamp(2rem, 8vw, 5rem)',
-                  color: '#8B6F47',
+                  color: '#785E3A',
                   lineHeight: 1,
                   letterSpacing: '-0.02em',
                 }}

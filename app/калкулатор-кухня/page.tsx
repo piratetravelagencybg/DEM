@@ -66,9 +66,9 @@ export default function KitchenCalculatorPage() {
       >
         <div className="container-main relative">
           <nav className="flex flex-wrap items-center gap-2 font-body mb-8" style={{ fontSize: '0.78rem', color: '#9B9490' }}>
-            <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+            <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
             <span>/</span>
-            <Link href="/услуги/кухни-по-поръчка/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Кухни по поръчка</Link>
+            <Link href="/услуги/кухни-по-поръчка/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Кухни по поръчка</Link>
             <span>/</span>
             <span style={{ color: '#3C2A18', fontWeight: 500 }}>Калкулатор</span>
           </nav>

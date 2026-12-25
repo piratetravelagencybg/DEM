@@ -95,7 +95,7 @@ export default function ProductGallery({ productName, primaryImage, images }: Pr
                   width: 88,
                   height: 66,
                   background: '#F5F0E8',
-                  border: isActive ? '2px solid #8B6F47' : '1px solid #D9CEC0',
+                  border: isActive ? '2px solid #785E3A' : '1px solid #D9CEC0',
                   boxShadow: isActive ? '0 4px 14px rgba(139,111,71,0.28)' : 'none',
                   opacity: isActive ? 1 : 0.78,
                 }}

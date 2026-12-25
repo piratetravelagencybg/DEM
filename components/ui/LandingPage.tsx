@@ -116,11 +116,11 @@ export default function LandingPage({
 
         <div className="container-main relative">
           <nav className="flex flex-wrap items-center gap-2 font-body mb-8" style={{ fontSize: '0.78rem', color: '#9B9490' }}>
-            <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+            <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
             {trail.map((crumb) => (
               <span key={crumb.href} className="contents">
                 <span>/</span>
-                <Link href={crumb.href} style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">{crumb.name}</Link>
+                <Link href={crumb.href} style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">{crumb.name}</Link>
               </span>
             ))}
             <span>/</span>
@@ -148,7 +148,7 @@ export default function LandingPage({
                       border: '1px solid rgba(139,111,71,0.13)',
                     }}
                   >
-                    <CheckCircle size={15} style={{ color: '#8B6F47', flexShrink: 0 }} aria-hidden="true" />
+                    <CheckCircle size={15} style={{ color: '#785E3A', flexShrink: 0 }} aria-hidden="true" />
                     <span className="font-body text-charcoal" style={{ fontSize: '0.88rem', fontWeight: 500 }}>{fact}</span>
                   </li>
                 ))}
@@ -275,7 +275,7 @@ export default function LandingPage({
                 style={{
                   padding: '10px 20px', borderRadius: 100, fontSize: '0.88rem',
                   border: '1px solid rgba(139,111,71,0.25)',
-                  color: '#8B6F47',
+                  color: '#785E3A',
                   background: 'rgba(139,111,71,0.05)',
                 }}
               >

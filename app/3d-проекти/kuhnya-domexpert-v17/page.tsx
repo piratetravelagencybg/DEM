@@ -112,9 +112,9 @@ export default function KuhnyaDomExpertV17Page() {
         <div className="container-main relative">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 font-body mb-6" style={{ fontSize: '0.78rem', color: '#9B9490' }}>
-            <Link href="/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">Начало</Link>
+            <Link href="/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">Начало</Link>
             <span>/</span>
-            <Link href="/3d-проекти/" style={{ color: '#8B6F47' }} className="hover:underline underline-offset-2">3D проекти</Link>
+            <Link href="/3d-проекти/" style={{ color: '#785E3A' }} className="hover:underline underline-offset-2">3D проекти</Link>
             <span>/</span>
             <span style={{ color: '#3C2A18', fontWeight: 500 }}>Кухня с остров – Благоевград</span>
           </nav>
@@ -122,7 +122,7 @@ export default function KuhnyaDomExpertV17Page() {
           <Link
             href="/3d-проекти/"
             className="inline-flex items-center gap-2 font-body font-medium text-sm mb-6 transition-colors hover:text-walnut"
-            style={{ color: '#8B6F47' }}
+            style={{ color: '#785E3A' }}
           >
             <ArrowLeft size={16} />
             Назад към всички проекти
@@ -130,11 +130,11 @@ export default function KuhnyaDomExpertV17Page() {
 
           <div className="max-w-4xl">
             <div className="flex items-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 font-body font-medium text-xs px-3 py-1.5 rounded-full" style={{ background: 'rgba(139,111,71,0.12)', color: '#8B6F47' }}>
+              <span className="inline-flex items-center gap-1.5 font-body font-medium text-xs px-3 py-1.5 rounded-full" style={{ background: 'rgba(139,111,71,0.12)', color: '#785E3A' }}>
                 <Eye size={13} />
                 3D визуализация
               </span>
-              <span className="inline-flex items-center gap-1.5 font-body font-medium text-xs px-3 py-1.5 rounded-full" style={{ background: 'rgba(139,111,71,0.12)', color: '#8B6F47' }}>
+              <span className="inline-flex items-center gap-1.5 font-body font-medium text-xs px-3 py-1.5 rounded-full" style={{ background: 'rgba(139,111,71,0.12)', color: '#785E3A' }}>
                 Благоевград
               </span>
             </div>
@@ -260,8 +260,8 @@ export default function KuhnyaDomExpertV17Page() {
                 style={{ borderBottom: index < projectDetails.length - 1 ? '1px solid #EDE5DA' : 'none' }}
               >
                 <div className="font-body font-semibold text-charcoal flex items-center gap-2">
-                  {detail.label === 'Стил' && <Paintbrush size={16} style={{ color: '#8B6F47' }} />}
-                  {detail.label === 'Материали' && <Layers size={16} style={{ color: '#8B6F47' }} />}
+                  {detail.label === 'Стил' && <Paintbrush size={16} style={{ color: '#785E3A' }} />}
+                  {detail.label === 'Материали' && <Layers size={16} style={{ color: '#785E3A' }} />}
                   {detail.label}
                 </div>
                 <div className="md:col-span-2 font-body text-warm-gray">

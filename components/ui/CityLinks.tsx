@@ -37,7 +37,7 @@ export default function CityLinks({
               style={{
                 padding: '10px 20px', borderRadius: 100, fontSize: '0.88rem',
                 border: '1px solid rgba(139,111,71,0.25)',
-                color: '#8B6F47',
+                color: '#785E3A',
                 background: 'rgba(139,111,71,0.05)',
               }}
             >

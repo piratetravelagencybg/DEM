@@ -81,7 +81,7 @@ export default function CatalogPreview({ products }: { products: MbxVariant[] })
                     <span
                       className="absolute top-2.5 left-2.5 font-body font-semibold"
                       style={{
-                        fontSize: '0.58rem', letterSpacing: '0.05em',
+                        fontSize: '0.75rem', letterSpacing: '0.05em',
                         background: 'rgba(255,255,255,0.92)', color: '#5C5652',
                         padding: '3px 8px', borderRadius: 100,
                       }}
@@ -104,7 +104,7 @@ export default function CatalogPreview({ products }: { products: MbxVariant[] })
                       </span>
                       <span
                         className="font-body font-semibold text-white flex-shrink-0"
-                        style={{ background: '#8B6F47', borderRadius: 8, padding: '5px 10px', fontSize: '0.72rem' }}
+                        style={{ background: '#785E3A', borderRadius: 8, padding: '5px 10px', fontSize: '0.72rem' }}
                       >
                         Заяви →
                       </span>
@@ -145,7 +145,7 @@ export default function CatalogPreview({ products }: { products: MbxVariant[] })
                     <span
                       className="absolute top-3 left-3 font-body font-semibold"
                       style={{
-                        fontSize: '0.62rem', letterSpacing: '0.06em',
+                        fontSize: '0.75rem', letterSpacing: '0.06em',
                         background: 'rgba(255,255,255,0.92)', color: '#5C5652',
                         padding: '4px 10px', borderRadius: 100, backdropFilter: 'blur(8px)',
                       }}
@@ -185,7 +185,7 @@ export default function CatalogPreview({ products }: { products: MbxVariant[] })
                       </div>
                       <span
                         className="font-body font-semibold text-white flex-shrink-0"
-                        style={{ background: '#8B6F47', borderRadius: 10, padding: '6px 14px', fontSize: '0.78rem' }}
+                        style={{ background: '#785E3A', borderRadius: 10, padding: '6px 14px', fontSize: '0.78rem' }}
                       >
                         Заяви →
                       </span>
@@ -207,7 +207,7 @@ export default function CatalogPreview({ products }: { products: MbxVariant[] })
           <Link
             href="/готови-мебели/"
             className="inline-flex items-center gap-2 font-body font-semibold px-7 py-3 rounded-full text-white transition-all hover:-translate-y-0.5"
-            style={{ background: '#8B6F47', fontSize: '0.9rem', boxShadow: '0 4px 20px rgba(139,111,71,0.35)' }}
+            style={{ background: '#785E3A', fontSize: '0.9rem', boxShadow: '0 4px 20px rgba(139,111,71,0.35)' }}
           >
             Разгледай готовите мебели <ArrowRight size={15} />
           </Link>
