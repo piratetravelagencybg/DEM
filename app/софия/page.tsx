@@ -9,7 +9,7 @@ import GoogleReviews from '@/components/home/GoogleReviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import ServiceSchema from '@/components/seo/ServiceSchema'
-import { projectHref, projectImageAlt, projects } from '@/lib/projects'
+import { projectHref, projectImageAlt, projects, projectSummary } from '@/lib/projects'
 import { SOFIA_PAGES } from '@/lib/sofia-pages'
 import { completePageMetadata } from '@/lib/seo'
 
@@ -391,11 +391,13 @@ export default function SofiaPage() {
                     {project.title}
                   </h3>
                   <p className="font-body text-warm-gray leading-relaxed mt-2" style={{ fontSize: '0.85rem' }}>
-                    {project.description}
+                    {projectSummary(project)}
                   </p>
                   <div className="flex flex-wrap gap-4 mt-3 font-body text-xs text-warm-gray">
                     <span className="inline-flex items-center gap-1.5"><MapPin size={13} className="text-walnut" aria-hidden="true" />{project.city}</span>
-                    <span className="inline-flex items-center gap-1.5"><Clock3 size={13} className="text-walnut" aria-hidden="true" />{project.duration}</span>
+                    {project.duration && (
+                      <span className="inline-flex items-center gap-1.5"><Clock3 size={13} className="text-walnut" aria-hidden="true" />{project.duration}</span>
+                    )}
                   </div>
                 </div>
               </Link>

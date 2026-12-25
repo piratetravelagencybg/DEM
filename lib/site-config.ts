@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
 
   // UI настройки
   ui: {
-    showHeroRating: false, // Ще се включи при 20+ отзива
+    showHeroRating: true, // включено при 20 отзива (Google, 25.12.2026)
   },
 
   hours: {

@@ -59,6 +59,11 @@ export function projectImageAlt(project: Project, view?: string) {
   return project.status === '3d' ? `3D визуализация: ${subject}` : subject
 }
 
+/** Описанието без общото изречение за цеха, което се повтаря при 12 проекта. */
+export function projectSummary(project: Project) {
+  return project.description.replace(/\s*Изработваме по поръчка в собствения ни цех[\s\S]*$/, '')
+}
+
 export function projectsByCity(city: string) {
   return projects.filter((project) => project.city === city)
 }
