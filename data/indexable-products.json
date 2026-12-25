@@ -1,19 +1,33 @@
 {
-  "rule": "unique supplier description (> 40 chars, not shared with another model) OR >= 10 GSC impressions 2026-06-01..2026-09-30",
+  "rule": "unique supplier description (> 40 chars, not shared with another model) OR >= 10 GSC impressions 2026-06-01..2026-09-30 OR >= 1 GSC click 2026-06-26..2026-12-22",
   "models": [
+    {
+      "key": "group:6",
+      "slug": "sektsiya-zoya-kraybrezhen-dab-antratsit-1160",
+      "name": "Секция Zoya (крайбрежен дъб + антрацит)",
+      "variants": 3,
+      "reason": "gsc-clicks-1"
+    },
     {
       "key": "group:15",
       "slug": "spalen-komplekt-federico-dab-brendi-kastelo-mdf-cheren-glants-1217",
       "name": "Спален комплект Federico (дъб бренди кастело + МДФ черен гланц)",
       "variants": 3,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
+    },
+    {
+      "key": "group:16",
+      "slug": "skrin-federico-dab-brendi-kastelo-mdf-cheren-glants-1220",
+      "name": "Скрин Federico (дъб бренди кастело + МДФ черен гланц)",
+      "variants": 3,
+      "reason": "gsc-clicks-2"
     },
     {
       "key": "group:17",
       "slug": "spalen-komplekt-trento-dab-brendi-kastelo-byal-glants-1223",
       "name": "Спален комплект Trento (дъб бренди кастело + бял гланц)",
       "variants": 3,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "group:19",
@@ -51,6 +65,34 @@
       "reason": "unique-description"
     },
     {
+      "key": "group:38",
+      "slug": "skrin-modern-m12-siv-dab-kastelo-mdf-byal-glants-1254",
+      "name": "Скрин Modern M12 (сив дъб кастело + МДФ бял гланц)",
+      "variants": 3,
+      "reason": "gsc-clicks-1"
+    },
+    {
+      "key": "group:40",
+      "slug": "skrin-modern-m10-dab-brendi-kastelo-mdf-cheren-glants-1315",
+      "name": "Скрин Modern M10 (дъб бренди кастело + МДФ черен гланц)",
+      "variants": 3,
+      "reason": "gsc-clicks-1"
+    },
+    {
+      "key": "group:54",
+      "slug": "kiara-m14-etazherka-zlaten-dab-harbar-byal-glants-1209",
+      "name": "Kiara M14- етажерка (златен дъб харбър + бял гланц)",
+      "variants": 2,
+      "reason": "gsc-clicks-2"
+    },
+    {
+      "key": "group:56",
+      "slug": "kiara-m16-skrin-zlaten-dab-harbar-byal-glants-1213",
+      "name": "Kiara M16- скрин (златен дъб харбър + бял гланц)",
+      "variants": 2,
+      "reason": "gsc-clicks-1"
+    },
+    {
       "key": "group:62",
       "slug": "sektsiya-kiara-5-zlaten-dab-harbar-byal-glants-c100032",
       "name": "Секция Kiara 5 (златен дъб харбър + бял гланц)",
@@ -79,6 +121,13 @@
       "reason": "unique-description"
     },
     {
+      "key": "group:118",
+      "slug": "politsa-za-stena-zanardi-zn283-kraybrezhen-dab-1587",
+      "name": "Полица за стена Zanardi ZN283 (крайбрежен дъб)",
+      "variants": 2,
+      "reason": "gsc-clicks-1"
+    },
+    {
       "key": "group:120",
       "slug": "spalen-komplekt-zanardi-a-kraybrezhen-dab-saten-2052",
       "name": "Спален комплект Zanardi A (крайбрежен дъб + сатен)",
@@ -90,7 +139,7 @@
       "slug": "spalen-komplekt-zanardi-b-dab-fosil-evouk-saten-1126",
       "name": "Спален комплект Zanardi B (дъб фосил евоук + сатен)",
       "variants": 2,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "group:122",
@@ -119,6 +168,20 @@
       "name": "Секция Helen (сив дъб кастело + МДФ бял гланц)",
       "variants": 3,
       "reason": "unique-description"
+    },
+    {
+      "key": "group:145",
+      "slug": "ms-bronx-m06-raztegatelna-trapezna-masa-dab-brendi-kastelo-karbonovo-darvo-1277",
+      "name": "МС Bronx M06 - разтегателна трапезна маса (дъб бренди кастело + карбоново дърво)",
+      "variants": 2,
+      "reason": "gsc-clicks-2"
+    },
+    {
+      "key": "group:151",
+      "slug": "ms-bronx-m12-tv-shkaf-dab-brendi-kastelo-karbonovo-darvo-1301",
+      "name": "МС Bronx M12- ТВ шкаф (дъб бренди кастело + карбоново дърво)",
+      "variants": 2,
+      "reason": "gsc-clicks-1"
     },
     {
       "key": "group:255",
@@ -163,6 +226,13 @@
       "reason": "unique-description"
     },
     {
+      "key": "group:990",
+      "slug": "garderob-sline-07-kraybrezhen-dab-mdf-antratsit-glants-140-v01-5653",
+      "name": "Гардероб SLine 07 (крайбрежен дъб + МДФ антрацит гланц, 140, V01)",
+      "variants": 117,
+      "reason": "gsc-clicks-1"
+    },
+    {
       "key": "group:994",
       "slug": "visok-shkaf-za-dnevna-venus-byalo-6779",
       "name": "Висок шкаф за дневна Venus (бяло)",
@@ -195,7 +265,7 @@
       "slug": "spalen-komplekt-viena-siv-dab-kastelo-mdf-antratsit-glants-8762",
       "name": "Спален комплект Viena (сив дъб кастело + МДФ антрацит гланц)",
       "variants": 4,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "group:1012",
@@ -233,6 +303,27 @@
       "reason": "unique-description"
     },
     {
+      "key": "group:1022",
+      "slug": "garderob-toledo-dab-brendi-kastelo-karbonovo-darvo-150-8844",
+      "name": "Гардероб Toledo (дъб бренди кастело + карбоново дърво, 150)",
+      "variants": 9,
+      "reason": "gsc-clicks-1"
+    },
+    {
+      "key": "group:1028",
+      "slug": "leglo-modena-kraybrezhen-dab-antratsit-140-h-200-sm-8891",
+      "name": "Легло Modena (крайбрежен дъб + антрацит, 140 х 200 см)",
+      "variants": 12,
+      "reason": "gsc-clicks-1"
+    },
+    {
+      "key": "group:1030",
+      "slug": "garderob-viena-zlaten-dab-harbar-mdf-byal-glants-150-8913",
+      "name": "Гардероб Viena (златен дъб харбър + МДФ бял гланц, 150)",
+      "variants": 12,
+      "reason": "gsc-clicks-1"
+    },
+    {
       "key": "group:1034",
       "slug": "detsko-leglo-anna-s-chekmedzhe-140-h-70-sm-9021",
       "name": "Детско легло ANNA с чекмедже (140 х 70 см)",
@@ -258,7 +349,7 @@
       "slug": "shkaf-za-obuvki-sas-sedalka-i-zakachalka-andy-grafit-9428",
       "name": "Шкаф за обувки със седалка и закачалка ANDY (графит)",
       "variants": 5,
-      "reason": "unique-description,gsc-14"
+      "reason": "unique-description,gsc-14,gsc-clicks-1"
     },
     {
       "key": "group:1043",
@@ -273,6 +364,13 @@
       "name": "Спален комплект Line - конфигурация 4 (140, V01, 140 х 200 см, ролкови, Rinaldi 03)",
       "variants": 3,
       "reason": "unique-description"
+    },
+    {
+      "key": "group:1050",
+      "slug": "leglo-line-15-dab-kremona-toro-140-h-200-sm-9406",
+      "name": "Легло Line 15 (дъб кремона торо, 140 х 200 см)",
+      "variants": 9,
+      "reason": "gsc-clicks-1"
     },
     {
       "key": "group:1054",
@@ -296,6 +394,13 @@
       "reason": "unique-description"
     },
     {
+      "key": "group:1139",
+      "slug": "tv-shkaf-nicole-dvoen-byalo-9622",
+      "name": "ТВ шкаф Nicole двоен (бяло)",
+      "variants": 3,
+      "reason": "gsc-clicks-1"
+    },
+    {
       "key": "group:1170",
       "slug": "tv-shkaf-focus-s-metalni-kraka-135-artisan-9692",
       "name": "ТВ шкаф Focus с метални крака (135, артисан)",
@@ -310,6 +415,13 @@
       "reason": "unique-description"
     },
     {
+      "key": "group:1268",
+      "slug": "detsko-leglo-luk-s-parapet-i-razlichni-motivi-140-h-70-sm-auto-10144",
+      "name": "Детско легло Luk с парапет и различни мотиви (140 х 70 см, auto)",
+      "variants": 34,
+      "reason": "gsc-clicks-1"
+    },
+    {
       "key": "group:1280",
       "slug": "detsko-leglo-fala-140-h-70-sm-10276",
       "name": "Детско легло FALA (140 х 70 см)",
@@ -317,11 +429,25 @@
       "reason": "unique-description"
     },
     {
+      "key": "group:1282",
+      "slug": "detsko-leglo-fala-s-parapet-s-razlichni-motivi-140-h-70-sm-unicorn-and-girl-10282",
+      "name": "Детско легло FALA с парапет с различни мотиви (140 х 70 см, unicorn and girl)",
+      "variants": 18,
+      "reason": "gsc-clicks-1"
+    },
+    {
       "key": "group:1287",
       "slug": "detsko-leglo-fala-s-chekmedzhe-140-h-70-sm-10352",
       "name": "Детско легло FALA с чекмедже (140 х 70 см)",
       "variants": 2,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
+    },
+    {
+      "key": "group:1292",
+      "slug": "detsko-leglo-pink-cat-140-h-70-sm-10362",
+      "name": "Детско легло Pink cat (140 х 70 см)",
+      "variants": 2,
+      "reason": "gsc-clicks-2"
     },
     {
       "key": "group:1296",
@@ -349,7 +475,7 @@
       "slug": "detsko-leglo-emma-s-chekmedzhe-140-h-70-sm-rozova-10417",
       "name": "Детско легло Emma с чекмедже (140 х 70 см, розова)",
       "variants": 6,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-3"
     },
     {
       "key": "group:1301",
@@ -363,7 +489,7 @@
       "slug": "detsko-leglo-eryk-160-x-80-s-chekmedzhe-i-tsvetni-paneli-pepel-ot-rozi-10446",
       "name": "Детско легло Eryk 160 x 80 с чекмедже и цветни панели (пепел от рози)",
       "variants": 3,
-      "reason": "unique-description,gsc-10"
+      "reason": "unique-description,gsc-10,gsc-clicks-1"
     },
     {
       "key": "group:1305",
@@ -391,7 +517,7 @@
       "slug": "dvoyno-leglo-helios-da-grafit-10474",
       "name": "Двойно легло HELIOS (да, графит)",
       "variants": 4,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "group:1387",
@@ -408,11 +534,18 @@
       "reason": "unique-description"
     },
     {
+      "key": "group:1416",
+      "slug": "detsko-leglo-luk-s-parapet-i-chekmedzhe-i-motiv-sladko-meche-140-h-70-sm-11094",
+      "name": "Детско легло Luk с парапет и чекмедже и мотив сладко мече (140 х 70 см)",
+      "variants": 2,
+      "reason": "gsc-clicks-1"
+    },
+    {
       "key": "group:1417",
       "slug": "vertikalno-sgavaemo-stenno-leglo-verto-90x200-byal-11097",
       "name": "Вертикално сгъваемо стенно легло VERTO 90x200 (Бял)",
       "variants": 4,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "group:1418",
@@ -447,7 +580,7 @@
       "slug": "skrin-malmo-m6-120-sm-byalo-11204",
       "name": "Скрин MALMO M6 120 см (бяло)",
       "variants": 4,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "item:357",
@@ -462,6 +595,13 @@
       "name": "Спален комплект Ava 180",
       "variants": 1,
       "reason": "unique-description"
+    },
+    {
+      "key": "item:397",
+      "slug": "holna-masa-vaya-356",
+      "name": "Холна маса Vaya",
+      "variants": 1,
+      "reason": "gsc-clicks-1"
     },
     {
       "key": "item:402",
@@ -503,7 +643,14 @@
       "slug": "sektsiya-stela-466",
       "name": "Секция Stela",
       "variants": 1,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
+    },
+    {
+      "key": "item:486",
+      "slug": "ms-linus-m03-shkaf-c100036",
+      "name": "МС Linus M03 - шкаф",
+      "variants": 1,
+      "reason": "gsc-clicks-1"
     },
     {
       "key": "item:580",
@@ -539,6 +686,20 @@
       "name": "Спален комплект Mateo 2",
       "variants": 1,
       "reason": "unique-description,gsc-12"
+    },
+    {
+      "key": "item:2400",
+      "slug": "leglo-integra-m01-160x200-s-povdigasht-mehanizam-3201",
+      "name": "Легло Integra M01 160x200 с повдигащ механизъм",
+      "variants": 1,
+      "reason": "gsc-clicks-1"
+    },
+    {
+      "key": "item:2403",
+      "slug": "rakla-integra-m04-3204",
+      "name": "Ракла Integra M04",
+      "variants": 1,
+      "reason": "gsc-clicks-1"
     },
     {
       "key": "item:3351",
@@ -608,7 +769,7 @@
       "slug": "leglo-integra-plus-160h200-s-chekmedzheta-10581",
       "name": "Легло Integra Plus 160х200 с чекмеджета",
       "variants": 1,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "item:9788",
@@ -734,14 +895,14 @@
       "slug": "sektsiya-zita-plus-11028",
       "name": "Секция Zita Plus",
       "variants": 1,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "item:10239",
       "slug": "sektsiya-jenifer-plus-11029",
       "name": "Секция Jenifer Plus",
       "variants": 1,
-      "reason": "unique-description"
+      "reason": "unique-description,gsc-clicks-1"
     },
     {
       "key": "item:10243",

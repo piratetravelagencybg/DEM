@@ -1,7 +1,8 @@
 // Generates data/indexable-products.json: the catalog models whose product
 // pages are indexed. A model qualifies when it has a supplier description
-// that no other model shares, or at least MIN_IMPRESSIONS Search Console
-// impressions in the snapshot taken before products were set to noindex.
+// that no other model shares, at least MIN_IMPRESSIONS Search Console
+// impressions in the snapshot taken before products were set to noindex, or at
+// least one Search Console click (data/catalog-gsc-clicks.json).
 //
 // Each qualifying model gets one stable representative URL (lowest itemId,
 // the same order as lib/catalog-models.ts); its other variants canonicalize
@@ -18,6 +19,7 @@ const MIN_IMPRESSIONS = 10
 
 const { products } = JSON.parse(readFileSync(path.join(root, 'data', 'mbx-import.json'), 'utf8'))
 const gsc = JSON.parse(readFileSync(path.join(root, 'data', 'catalog-gsc-impressions.json'), 'utf8'))
+const gscClicks = JSON.parse(readFileSync(path.join(root, 'data', 'catalog-gsc-clicks.json'), 'utf8'))
 
 function modelKey(product) {
   const groupId = (product.itemGroupId || '').trim()
@@ -65,20 +67,21 @@ for (const [key, variants] of models) {
     return text.length > MIN_DESCRIPTION_LENGTH && descriptionModels.get(text)?.size === 1
   })
   const impressions = gsc.impressionsByModel[key] || 0
-  if (!uniqueDescription && impressions < MIN_IMPRESSIONS) continue
+  const clicks = variants.reduce((sum, variant) => sum + (gscClicks.clicksBySlug[variant.slug] || 0), 0)
+  if (!uniqueDescription && impressions < MIN_IMPRESSIONS && clicks === 0) continue
   const representative = [...variants].sort(compareIdentity)[0]
   indexable.push({
     key,
     slug: representative.slug,
     name: representative.productName,
     variants: variants.length,
-    reason: [uniqueDescription && 'unique-description', impressions >= MIN_IMPRESSIONS && `gsc-${impressions}`].filter(Boolean).join(','),
+    reason: [uniqueDescription && 'unique-description', impressions >= MIN_IMPRESSIONS && `gsc-${impressions}`, clicks > 0 && `gsc-clicks-${clicks}`].filter(Boolean).join(','),
   })
 }
 indexable.sort((first, second) => first.key.localeCompare(second.key, 'en', { numeric: true }))
 
 writeFileSync(path.join(root, 'data', 'indexable-products.json'), JSON.stringify({
-  rule: `unique supplier description (> ${MIN_DESCRIPTION_LENGTH} chars, not shared with another model) OR >= ${MIN_IMPRESSIONS} GSC impressions ${gsc.startDate}..${gsc.endDate}`,
+  rule: `unique supplier description (> ${MIN_DESCRIPTION_LENGTH} chars, not shared with another model) OR >= ${MIN_IMPRESSIONS} GSC impressions ${gsc.startDate}..${gsc.endDate} OR >= 1 GSC click ${gscClicks.startDate}..${gscClicks.endDate}`,
   models: indexable,
 }, null, 2) + '\n')
 
