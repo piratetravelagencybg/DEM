@@ -228,7 +228,7 @@ export default function SofiaPage() {
             <div className="space-y-6">
               <span className="eyebrow-pill">София</span>
               <h1 className="font-display font-bold text-charcoal leading-[1.05]" style={{ fontSize: 'var(--text-h1)' }}>
-                Мебели по поръчка в София
+                Мебели по поръчка в&nbsp;София
               </h1>
               <p className="font-body text-warm-gray leading-relaxed" style={{ fontSize: '1.05rem' }}>
                 Дом Експерт Мебел изработва кухни, гардероби и спални по поръчка за София с 3D проект преди изработка, собствено производство в Благоевград и монтаж от нашия екип. Огледът е 50 €, 3D проектът е от 100 € за кухня и от 50 € за друга мебел — и двете се приспадат при поръчка, а срокът е 4–6 седмици след одобрение на проекта.
