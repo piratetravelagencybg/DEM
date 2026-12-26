@@ -147,7 +147,7 @@ export default function GoogleReviews({ compact = false }: GoogleReviewsProps) {
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <GoogleMark size={22} />
             <span className="font-display font-bold text-charcoal" style={{ fontSize: '1.6rem', lineHeight: 1 }}>
-              {rating.toFixed(1)}
+              {rating.toFixed(1).replace('.', ',')}
             </span>
             <Stars value={rating} size={18} />
             <span className="font-body text-warm-gray" style={{ fontSize: '0.95rem' }}>

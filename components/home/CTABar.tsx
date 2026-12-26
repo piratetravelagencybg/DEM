@@ -89,7 +89,7 @@ export default function CTABar() {
                 <Phone size={22} className="text-white" />
               </div>
               <div className="text-center sm:text-left">
-                <p className="font-body text-sm mb-1" style={{ color: 'rgba(250,250,247,0.75)' }}>Обадете се ни</p>
+                <p className="font-body text-sm mb-1" style={{ color: 'rgba(250,250,247,0.75)' }}>Обадете ни се</p>
                 <a href="tel:+359876081199" className="font-display text-white text-3xl font-semibold hover:text-sand transition-colors">
                   0876 081 199
                 </a>

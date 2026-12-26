@@ -36,7 +36,7 @@ export default function HeroRatingBadge() {
     >
       <Star size={14} className="text-amber-400" fill="currentColor" />
       <span className="font-medium">
-        {rating.toFixed(1)} от {totalReviews} отзива в Google
+        {rating.toFixed(1).replace('.', ',')} от {totalReviews} отзива в Google
       </span>
     </div>
   )
