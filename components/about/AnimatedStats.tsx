@@ -2,16 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
+import { SITE_CONFIG } from '@/lib/site-config'
 
 const stats = [
   { target: 100, suffix: '+', label: 'Реализирани проекта', sub: 'Кухни, гардероби, спални' },
-  { target: 10,  suffix: '+', label: 'Години опит',          sub: 'Опит от реални проекти' },
+  { target: SITE_CONFIG.stats.experienceYears, suffix: '+', label: 'Години опит', sub: 'Опит от реални проекти' },
   { target: 5,   suffix: ' г.', label: 'Гаранция',           sub: 'На корпуса на мебелите' },
 ]
 
 function Counter({ target, suffix, duration = 1600 }: { target: number; suffix: string; duration?: number }) {
   const start = target < 10 ? target : Math.round(target * 0.8)
-  const [count, setCount] = useState(start)
+  // Готовата страница показва крайното число; броенето от 80% тръгва чак когато секцията се види
+  const [count, setCount] = useState(target)
   const spanRef = useRef<HTMLSpanElement>(null)
   const inView = useInView(spanRef, { once: true })
 
