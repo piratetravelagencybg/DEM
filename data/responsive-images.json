@@ -985,5 +985,40 @@
       "640": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-prozorec-mivka-6-640w.webp",
       "1024": "/images/responsive/portfolio/kuhnya-orehov-furnir-ostrov-kamak/3d-proekt-kuhnya-orehov-furnir-prozorec-mivka-6-1024w.webp"
     }
+  },
+  "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-obsht-izgled-1.webp": {
+    "width": 2000,
+    "variants": {
+      "640": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-obsht-izgled-1-640w.webp",
+      "1024": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-obsht-izgled-1-1024w.webp"
+    }
+  },
+  "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-peralnya-raftove-hladilnik-3.webp": {
+    "width": 2000,
+    "variants": {
+      "640": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-peralnya-raftove-hladilnik-3-640w.webp",
+      "1024": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-peralnya-raftove-hladilnik-3-1024w.webp"
+    }
+  },
+  "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-plot-pod-prozoreca-4.webp": {
+    "width": 1600,
+    "variants": {
+      "640": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-plot-pod-prozoreca-4-640w.webp",
+      "1024": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-plot-pod-prozoreca-4-1024w.webp"
+    }
+  },
+  "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-raftove-svetal-dab-5.webp": {
+    "width": 1600,
+    "variants": {
+      "640": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-raftove-svetal-dab-5-640w.webp",
+      "1024": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-raftove-svetal-dab-5-1024w.webp"
+    }
+  },
+  "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-vecherna-svetlina-2.webp": {
+    "width": 2000,
+    "variants": {
+      "640": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-vecherna-svetlina-2-640w.webp",
+      "1024": "/images/responsive/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-vecherna-svetlina-2-1024w.webp"
+    }
   }
 }

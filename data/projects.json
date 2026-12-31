@@ -343,6 +343,33 @@
     "status": "realized"
   },
   {
+    "id": "29",
+    "slug": "malka-p-obrazna-kuhnya-modulna-kashta",
+    "title": "Малка П-образна кухня за модулна къща",
+    "category": "kuhni",
+    "city": "",
+    "description": "3D проект на малка П-образна кухня за модулна къща: сиви шкафове без дръжки, плот и гръб в светъл дъб, пералня под прозореца и рафтове до хладилника.",
+    "materials": "Сиво мат, светъл дъб, черни профили вместо дръжки, LED",
+    "duration": "",
+    "images": [
+      "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-obsht-izgled-1.webp",
+      "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-vecherna-svetlina-2.webp",
+      "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-peralnya-raftove-hladilnik-3.webp",
+      "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-plot-pod-prozoreca-4.webp",
+      "/portfolio/malka-p-obrazna-kuhnya-modulna-kashta/3d-proekt-malka-p-kuhnya-raftove-svetal-dab-5.webp"
+    ],
+    "imageType": "visualization",
+    "featured": false,
+    "status": "3d",
+    "video": {
+      "src": "/video/malka-p-obrazna-kuhnya-modulna-kashta/reel.mp4",
+      "poster": "/video/malka-p-obrazna-kuhnya-modulna-kashta/reel-poster.webp",
+      "width": 1080,
+      "height": 1920,
+      "uploadDate": "2026-12-31"
+    }
+  },
+  {
     "id": "28",
     "slug": "kuhnya-orehov-furnir-ostrov-kamak",
     "title": "Кухня с остров от орехов фурнир и камък",
